@@ -219,4 +219,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Piped output on Windows defaults to cp1252, which cannot encode "✗": the
+    # script then crashes at the exact moment it has a problem to report.
+    sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())
