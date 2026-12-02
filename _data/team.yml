@@ -248,6 +248,7 @@ members:
         ref: "moodbugs"
   - name: "Casper Vananderoye"
     kuleuven_id: "00155361"
+    photo: casper-vananderoye.jpg
     group: phd
     title: "PhD student"
     bio_lead: "Casper obtained a Master degree at the FaBeR faculty of KU Leuven in 2023, majoring in Biomedical Research in Movement Sciences."
