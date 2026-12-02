@@ -126,6 +126,11 @@ def check_expected_fields(data: dict) -> None:
     team = data.get("team") or {}
     groups = {g.get("id") for g in team.get("groups", [])}
     members = team.get("members", [])
+    # Compare against the exact names on disk, not os.path.isfile: Windows and
+    # macOS ignore case, GitHub Pages does not, so "Casper-Vananderoye.jpg"
+    # passes locally for a casper-vananderoye.jpg reference and 404s live.
+    team_dir = os.path.join(ROOT, "assets", "images", "team")
+    on_disk = set(os.listdir(team_dir)) if os.path.isdir(team_dir) else set()
     if not members:
         fail("_data/team.yml: no members")
     for m in members:
@@ -134,8 +139,13 @@ def check_expected_fields(data: dict) -> None:
         if m.get("group") not in groups:
             fail(f"_data/team.yml: {m.get('name')} has unknown group {m.get('group')!r}")
         photo = m.get("photo")
-        if photo and not os.path.isfile(os.path.join(ROOT, "assets", "images", "team", photo)):
-            fail(f"_data/team.yml: {m.get('name')} references missing photo {photo}")
+        if photo and photo not in on_disk:
+            near = [f for f in on_disk if f.lower() == photo.lower()]
+            if near:
+                fail(f"_data/team.yml: {m.get('name')} references photo {photo}, but the file is "
+                     f"{near[0]} — case differs, which 404s on GitHub Pages")
+            else:
+                fail(f"_data/team.yml: {m.get('name')} references missing photo {photo}")
         kid = m.get("kuleuven_id")
         if kid is not None and not re.fullmatch(r"\d{8}", str(kid)):
             fail(f"_data/team.yml: {m.get('name')} has malformed kuleuven_id {kid!r} (expected 8 digits)")
