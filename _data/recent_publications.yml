@@ -344,27 +344,6 @@ items:
     lab_authors:
       - "Van Den Houte M"
       - "Van Oudenhove L"
-  - title: "Symptoms but Not Physiology Differentiate Functional Dyspepsia With or Without Overlapping Gastrointestinal Disorders"
-    journal: "Clinical and translational gastroenterology"
-    year: "2025"
-    volume: "16"
-    issue: "12"
-    pages: "e00938"
-    pmid: "41099753"
-    doi: "10.14309/ctg.0000000000000938"
-    authors:
-      - "Ceulemans M"
-      - "Wauters L"
-      - "Broeders B"
-      - "Schol J"
-      - "Van de Bruaene C"
-      - "Van den Houte K"
-      - "Balsiger LM"
-      - "Van Oudenhove L"
-      - "Tack J"
-      - "Vanuytsel T"
-    lab_authors:
-      - "Van Oudenhove L"
 
 reported:
   - "41099753"
