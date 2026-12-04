@@ -93,6 +93,8 @@ CROP_OVERRIDES = {
     "annelies-falter": (0.50, 0.33, 0.62),
     # Tall portrait: the default cuts off the top of the head.
     "melina-hehl": (0.50, 0.375, 1.0),
+    # Waist-length shot: the default square leaves the face too small.
+    "karen-routhiaux": (0.48, 0.34, 0.70),
 }
 
 

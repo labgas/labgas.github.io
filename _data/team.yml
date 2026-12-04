@@ -190,6 +190,14 @@ members:
       - title: "Gut-immune-brain axis in IBD fatigue"
         ref: "gut-immune-brain-axis-in-ibd-fatigue"
 
+  - name: "Karen Routhiaux"
+    photo: karen-routhiaux.jpg
+    group: postdoc
+    title: "Post-doctoral researcher"
+    bio_lead: "Karen is a practicing dietitian. She graduated with a bachelor's degree in Nutrition and Dietetics in 2018 and went on to complete a master's in Biomedical Sciences in 2022."
+    bio:
+      - "Karen is a practicing dietitian. She graduated with a bachelor's degree in Nutrition and Dietetics in 2018 and went on to complete a master's in Biomedical Sciences in 2022. That same year, she started her PhD in the group of prof. Jan Tack at the Translational Research Center for Gastrointestinal Disorders (TARGID), KU Leuven. During her PhD, she studied the role of diet and eating behavior in disorders of gut-brain interaction (DGBI), particularly irritable bowel syndrome (IBS). She was involved in several dietary intervention trials, including the DOMINO trial, where she was the first to describe the role of eosinophil-driven intestinal immune activation in the response to a FODMAP-lowering diet in IBS (PMID: 41670574). She also studied when adaptive changes in eating behavior become maladaptive, such as avoidant/restrictive food intake (ARFID), across gastrointestinal disorders (PMID: 42854770). Karen obtained her PhD in October 2026. She was awarded a postdoctoral mandate from KU Leuven and officially joined LaBGAS in November 2026. In her postdoctoral project, Karen will investigate how physiological gut responses and food-related expectations interact to trigger symptoms in patients with IBS, using dietary challenges, brain imaging and real-life symptom monitoring."
+
   # --- PhD students -----------------------------------------------------
   - name: "Daniëlle Jongen"
     kuleuven_id: "00112751"
