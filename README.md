@@ -154,6 +154,15 @@ Team page.
 [The podcast post](https://github.com/labgas/labgas.github.io/blob/main/_posts/2026-12-01-podcast-voeding-onder-de-loep.md)
 is a complete example to copy.
 
+### Share an award or prize
+
+An award, prize or grant you won personally works the same way: use `categories: [awards]`
+instead of `[outreach]`, and it gets an "Awards" link under your name on the Team page. `date` is
+the day it was awarded, and `chip` is just the prize and year. A photo goes in
+`assets/images/news/` (about 900 pixels on the long side is plenty).
+[Tuur's grant post](https://github.com/labgas/labgas.github.io/blob/main/_posts/2026-11-20-patient-association-grant-tuur-abts.md)
+is an example with a photo.
+
 ### Things that will break the site
 
 The files are YAML, which is fussy about two things:
@@ -481,10 +490,10 @@ Posts dated in the future are not built (`future: false`).
 
 Every post is served at `/news/<slug>/`, whatever its category (`permalink` in `_config.yml`),
 so its breadcrumb leads back to the News page. The category is only a label — `outreach` for
-podcasts, interviews and other media.
+podcasts, interviews and other media, `awards` for prizes and grants won by lab members.
 
-An `outreach` post also appears on the Team page, as an "Outreach" chip on the entry of each
-lab member it features. Name them, exactly as in `_data/team.yml`, and give the chip a short
+An `outreach` or `awards` post also appears on the Team page, as an "Outreach" or "Awards" chip
+on the entry of each lab member it features. Name them, exactly as in `_data/team.yml`, and give the chip a short
 label (type · outlet · year):
 
 ```yaml
