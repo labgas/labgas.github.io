@@ -5,6 +5,8 @@ categories:
   - research
 tags:
   - publications
+redirect_from:
+  - /research/recent-work/
 excerpt: "A short round-up of recently published work on butyrate and fear memory, interoception across organ domains, and representations in the insula."
 ---
 

@@ -6,6 +6,8 @@ categories:
 tags:
   - website
   - open science
+redirect_from:
+  - /lab/new-lab-website/
 excerpt: "One place for our research, our people and — for the first time — proper documentation of the analysis code we build."
 ---
 

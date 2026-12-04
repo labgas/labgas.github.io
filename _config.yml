@@ -86,7 +86,9 @@ footer:
 # --- Build -----------------------------------------------------------------
 markdown                : kramdown
 highlighter             : rouge
-permalink               : /:categories/:title/
+# Every post lives under /news/, whatever its category. With /:categories/ the
+# breadcrumb named the category and linked to a page that does not exist.
+permalink               : /news/:title/
 timezone                : Europe/Brussels
 future                  : false
 
@@ -96,6 +98,7 @@ plugins:
   - jekyll-sitemap
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-redirect-from
 
 # `plugins` above is honoured by GitHub Pages; `whitelist` keeps local
 # --safe builds behaving the same way.
@@ -105,6 +108,7 @@ whitelist:
   - jekyll-sitemap
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-redirect-from
 
 include:
   - _pages

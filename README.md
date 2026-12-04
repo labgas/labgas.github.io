@@ -413,6 +413,12 @@ excerpt: "One sentence shown in listings."
 
 Posts dated in the future are not built (`future: false`).
 
+Every post is served at `/news/<slug>/`, whatever its category (`permalink` in `_config.yml`),
+so its breadcrumb leads back to the News page. The category is only a label — `outreach` for
+podcasts, interviews and other media. If a post's address ever changes, keep the old one
+working with `redirect_from:` in its front matter (the `jekyll-redirect-from` plugin), as the
+first three posts do.
+
 ### Adding a documentation page
 
 Create a file in `_docs/`, set an explicit `permalink`, and add it to the `docs:` list in
