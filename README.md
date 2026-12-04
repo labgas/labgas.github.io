@@ -97,6 +97,44 @@ Conference presentations are not added here. Push the PDF to the
 folder of LaBGAScore, named as its README describes, and within a day a link appears under your
 name on the Team page, in a "Conference presentations" row.
 
+### Share a podcast, interview or other outreach
+
+A podcast, interview, radio or TV appearance, press article or public talk gets a short post on
+the [News page](https://labgas.github.io/news/), and an "Outreach" link under your name on the
+Team page.
+
+1. Open **[a new file in `_posts/`](https://github.com/labgas/labgas.github.io/new/main/_posts)**.
+2. Name it with the date and a few words, all lower case with hyphens:
+   `2026-12-01-podcast-voeding-onder-de-loep.md`.
+3. Paste this, fill it in, and add a few sentences and the link underneath:
+
+   ```yaml
+   ---
+   title: "On the podcast Voeding onder de loep: how your gut talks to your brain"
+   date: 2026-12-01
+   categories: [outreach]
+   people: ["Lukas Van Oudenhove"]
+   chip: "Podcast · Voeding onder de loep 2026"
+   excerpt: "One sentence shown on the News page."
+   ---
+
+   Lukas was the guest in episode 4 of *Voeding onder de loep* (in Dutch)…
+
+   [Listen to the episode](https://…){: .btn .btn--primary}
+   ```
+
+4. Commit, as above.
+
+- `people` is everyone from the lab who features, each **written exactly as on the Team page**.
+  Several people: `["Given Family", "Other Person"]`. A name that does not match simply gets no
+  link.
+- `chip` is the short label on the Team page: type · show or outlet · year.
+- `date` is when it aired or appeared. A date in the future is not shown until that day.
+- For a series, one post with links to the episodes is usually enough.
+
+[The podcast post](https://github.com/labgas/labgas.github.io/blob/main/_posts/2026-12-01-podcast-voeding-onder-de-loep.md)
+is a complete example to copy.
+
 ### Things that will break the site
 
 The files are YAML, which is fussy about two things:
