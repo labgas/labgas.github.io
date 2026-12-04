@@ -115,6 +115,20 @@ publications, memberships and contact details.
       </p>
       {% endif %}
 
+      {%- comment -%}
+        Outreach posts name the lab members they feature in `people:` and give
+        a short `chip:` label; validate_site.py checks the names exist.
+      {%- endcomment -%}
+      {% assign outreach = site.categories.outreach | where_exp: "post", "post.people contains m.name" %}
+      {% if outreach.size > 0 %}
+      <p class="person__projects">
+        <span class="person__projects-label">Outreach</span>
+        {% for o in outreach %}
+        <a class="project-chip" href="{{ o.url | relative_url }}">{{ o.chip }}</a>
+        {% endfor %}
+      </p>
+      {% endif %}
+
       {% if m.kuleuven_id or m.orcid or m.scholar or m.github or m.email %}
       <p class="person__links">
         {% if m.kuleuven_id %}<a href="https://www.kuleuven.be/wieiswie/en/person/{{ m.kuleuven_id }}">KU Leuven profile</a>{% endif %}

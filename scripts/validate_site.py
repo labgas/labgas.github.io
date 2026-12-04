@@ -99,6 +99,21 @@ def check_front_matter(files: "list[str]") -> "tuple[set, dict]":
     return permalinks, meta
 
 
+def check_post_people(meta: dict, data: dict) -> None:
+    """A post's `people:` puts a chip on those Team page entries, matched by exact
+    name — a misspelt name would silently leave the chip off, so catch it here."""
+    names = {m.get("name") for m in ((data.get("team") or {}).get("members") or [])}
+    for path, fm in meta.items():
+        if "_posts" not in path:
+            continue
+        people = fm.get("people") or []
+        for person in people:
+            if person not in names:
+                fail(f"{rel(path)}: people lists {person!r}, who is not in _data/team.yml")
+        if people and not fm.get("chip"):
+            fail(f"{rel(path)}: has people but no chip label for the Team page")
+
+
 def check_links(files: "list[str]", permalinks: set) -> None:
     # Anchors on a page are not resolvable statically; strip them.
     known = {p.rstrip("/") or "/" for p in permalinks}
@@ -191,7 +206,7 @@ def main() -> int:
     files = content_files()
     if not files:
         fail("no content files found")
-    permalinks, _ = check_front_matter(files)
+    permalinks, meta = check_front_matter(files)
 
     # Navigation targets must resolve too.
     nav = (data.get("navigation") or {})
@@ -205,6 +220,7 @@ def main() -> int:
 
     check_links(files, permalinks)
     check_expected_fields(data)
+    check_post_people(meta, data)
 
     print(f"Checked {len(files)} content files and {len(data)} data files.")
     for n in notes:

@@ -6,6 +6,8 @@ categories:
 tags:
   - podcast
   - gut-brain axis
+people: ["Lukas Van Oudenhove"]
+chip: "Podcast · Voeding onder de loep 2026"
 redirect_from:
   - /outreach/podcast-voeding-onder-de-loep/
 excerpt: "Lukas joins Cath Luyten on the Flemish podcast Voeding onder de loep to explain how the gut communicates with the brain, and what the research does and does not show."

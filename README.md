@@ -415,7 +415,18 @@ Posts dated in the future are not built (`future: false`).
 
 Every post is served at `/news/<slug>/`, whatever its category (`permalink` in `_config.yml`),
 so its breadcrumb leads back to the News page. The category is only a label — `outreach` for
-podcasts, interviews and other media. If a post's address ever changes, keep the old one
+podcasts, interviews and other media.
+
+An `outreach` post also appears on the Team page, as an "Outreach" chip on the entry of each
+lab member it features. Name them, exactly as in `_data/team.yml`, and give the chip a short
+label (type · outlet · year):
+
+```yaml
+people: ["Lukas Van Oudenhove"]
+chip: "Podcast · Voeding onder de loep 2026"
+```
+
+`validate_site.py` fails on a name that is not on the team, or on `people` without a `chip`. If a post's address ever changes, keep the old one
 working with `redirect_from:` in its front matter (the `jekyll-redirect-from` plugin), as the
 first three posts do.
 
