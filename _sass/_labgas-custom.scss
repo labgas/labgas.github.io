@@ -232,6 +232,16 @@
       letter-spacing: 0.03em;
       margin: 0.4rem 0 0;
     }
+
+    .project__personal {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: $brand-teal;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 0.25rem;
+    }
   }
 
   /* Expandable project. The whole summary block is the click target, so the
@@ -477,6 +487,15 @@
       color: $muted-text-color;
       background: $form-background-color;
       border-color: $border-color;
+    }
+
+    // A personal project (fellowship, young-investigator grant) is the holder's
+    // own line of work, so it is filled rather than outlined.
+    &.is-personal {
+      color: #fff;
+      background: $brand-teal;
+      border-color: $brand-teal;
+      font-weight: 600;
     }
   }
 

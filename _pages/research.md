@@ -95,6 +95,7 @@ academic stress, and the role of microbial metabolites in anorexia nervosa.
 <details class="project{% if p.featured %} is-featured{% endif %}" id="{{ p.name | slugify }}">
   <summary>
     <h3 class="project__name no_toc">{{ p.name }}</h3>
+    {% if p.holder %}<span class="project__personal">Personal project · {{ p.holder }}</span>{% endif %}
     {% if p.tagline %}<span class="project__tagline">{{ p.tagline }}</span>{% endif %}
     <span class="project__summary">{{ p.summary }}</span>
     {% if funder or period %}
@@ -108,9 +109,10 @@ academic stress, and the role of microbial metabolites in anorexia nervosa.
   <div class="project__detail">
     {% for para in p.detail.description %}<p>{{ para }}</p>{% endfor %}
 
-    {% if p.detail.investigators or p.detail.team or p.detail.collaborators %}
+    {% if p.detail.investigators or p.detail.supervisor or p.detail.team or p.detail.collaborators %}
     <dl class="project__people">
       {% if p.detail.investigators %}<dt>Principal investigators</dt><dd>{{ p.detail.investigators }}</dd>{% endif %}
+      {% if p.detail.supervisor %}<dt>Supervisor</dt><dd>{{ p.detail.supervisor }}</dd>{% endif %}
       {% if p.detail.team %}<dt>Team</dt><dd>{{ p.detail.team }}</dd>{% endif %}
       {% if p.detail.collaborators %}<dt>Collaborators</dt><dd>{{ p.detail.collaborators }}</dd>{% endif %}
     </dl>
@@ -138,6 +140,7 @@ academic stress, and the role of microbial metabolites in anorexia nervosa.
 {% else %}
 <div class="project{% if p.featured %} is-featured{% endif %}" id="{{ p.name | slugify }}">
   <h3 class="project__name no_toc">{{ p.name }}</h3>
+  {% if p.holder %}<p class="project__personal">Personal project · {{ p.holder }}</p>{% endif %}
   {% if p.tagline %}<p class="project__tagline">{{ p.tagline }}</p>{% endif %}
   <p class="project__summary">{{ p.summary }}</p>
   {% if funder or period %}

@@ -79,6 +79,22 @@ publications, memberships and contact details.
         {% endif %}
       {% endif %}
 
+      {%- comment -%}
+        Personal projects (fellowships, young-investigator grants) are not
+        listed in team.yml: they come from `holder` in projects.yml, and go
+        first, in a filled chip, since they are the holder's own line of work.
+      {%- endcomment -%}
+      {% assign personal = site.data.projects.projects | where: "holder", m.name %}
+      {% if personal.size > 0 %}
+      <p class="person__projects">
+        <span class="person__projects-label">Personal projects</span>
+        {% for p in personal %}
+        {% assign anchor = p.name | slugify %}
+        <a class="project-chip is-personal" href="{{ '/research/#' | append: anchor | relative_url }}">{{ p.name }}</a>
+        {% endfor %}
+      </p>
+      {% endif %}
+
       {% if m.projects_all %}
       <p class="person__projects">
         <span class="person__projects-label">Projects</span>

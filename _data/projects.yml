@@ -12,6 +12,11 @@
 # projects" section at the bottom of the Research page. Keep its `line` anyway:
 # it still records which research line the work belongs to.
 #
+# `holder` marks a personal project — a fellowship or young-investigator grant
+# held by one lab member, named exactly as in team.yml. It still sits in its
+# research line, is labelled as personal on its card, and appears as a
+# "Personal projects" chip on the holder's Team page entry, above "Projects".
+#
 # `detail.source` records where the harvested description came from and is not
 # rendered. `detail.participants_url` is — it points at a plain-language study
 # site for people considering taking part, and is shown as a call to action.
@@ -61,6 +66,24 @@ projects:
       source: "https://gbiomed.kuleuven.be/english/research/50000625/50000628/labgas/projects/the-effects-of-gut-bacterial-metabolites-short-chain-fatty-acids-on-stress-induced-impairment-in-core-executive-functions"
       description:
         - "The gut microbiome has emerged as a likely mediator of physiologic (e.g., hypothalamic-pituitary-adrenal (HPA) axis), emotional, and cognitive responses to stress. The short-chain fatty acids (SCFAs) acetate, propionate and butyrate are the main metabolites of fermentation of complex carbohydrates in the colon by the gut microbiota, and are thought to play a key role in microbiota-gut-brain communication. The effects of SCFAs on these communication pathways are likely via modulation of a combination of the following interacting mechanisms: decreasing inflammation, improving gut barrier integrity, inhibiting histone deacetylases, acting as ligands for G-protein coupled receptors, modulating vagal afferent signaling, crossing the blood-brain barrier, and modulating energy metabolism. In previous research from our lab, direct in vivo administration of SCFA to the large intestine of healthy humans, mimicking the effect of fiber fermentation, attenuated the cortisol response to acute stress. Previous findings suggest that a high cortisol response to acute laboratory stress in healthy participants is associated with long- and short-term negative effects, independent of changes in the subjective stress experience. On the long term, cohort studies indicate that a low cortisol response to acute laboratory stress is associated with a reduction in future health risks including but not limited to lower risk for development of a mental disorder (e.g., mood or anxiety disorders, and substance dependence disorders) and lower risk for developing hypertension. On the short-term, acute stress has been associated with modulation of cognitive functions. Most research in this area has been conducted in relation to core executive functions (higher cognitive processes that enable planning, forethought, and goal-directed action), revealing that acute stress and increased cortisol concentrations impair working memory (ability to keep information in mind and update/integrate current content with new information) and cognitive flexibility (refers to the ability to flexibly shift between cognitive rules or modes of thought), but enhance response inhibition (ability to inhibit proponent responses/actions in order to selectively engage with task-relevant information and goal-directed, rather than habitual behaviors). Building on these findings, the aim of the present proposal is to examine core executive function as a functional outcome of attenuating the cortisol response to acute laboratory stress through colonic delivery of an SCFA mix (acetate, propionate, butyrate)."
+
+  - name: "BEACON"
+    line: microbiota
+    holder: "Boushra Dalile"
+    tagline: "Can a gut-derived molecule help unlearn traumatic fear?"
+    funder: "Senior FWO Fellowship & BBRF Young Investigator Grant"
+    period: "2026 – 2029"
+    summary: >-
+      How endogenous and exogenous butyrate, a microbial metabolite and natural
+      HDAC inhibitor, modulate epigenetic regulation and fear circuitry in
+      healthy people and in PTSD.
+    detail:
+      investigators: "Boushra Dalile (LaBGAS)"
+      supervisor: "Lukas Van Oudenhove (LaBGAS)"
+      team: "Anne-Sophie Nobel (LaBGAS) and Febe Vanherck (LaBGAS)"
+      description:
+        - "BEACON stands for Butyrate’s Epigenetic Actions in the COntext of Threat-related Neurobiology."
+        - "Traumatic memories in post-traumatic stress disorder (PTSD) reflect not only enduring psychological processes but also epigenetic changes that stabilize hyperactive fear circuits. Emerging evidence suggests that the gut microbiome can influence these processes through molecules such as butyrate—a short-chain fatty acid and natural histone deacetylase (HDAC) inhibitor. Butyrate crosses the blood–brain barrier, enhances neuroplasticity, and may facilitate fear extinction, yet underlying mechanisms in humans remain unclear. Building on her junior FWO fellowship, Boushra aims to elucidate how endogenous and exogenous butyrate modulate HDAC activity and neural fear circuitry in healthy participants and PTSD patients. Her prior work demonstrated that higher circulating butyrate is associated with enhanced threat–safety discrimination, that lower butyrate levels in major depression predict poorer clinical outcomes, and that sodium butyrate (NaBu) improves long-term extinction memory retrieval in a preregistered randomized, placebo-controlled trial. Over the coming 3 years and with the support of a Senior FWO Fellowship and a <a href=\"http://www.bbrfoundation.org/\">BBRF</a> Young Investigator Grant, the project will integrate behavioral, neural, and epigenetic data to achieve the following aims: (1) identify central and peripheral mechanisms by which NaBu promotes persistent fear extinction, and (2) examine how endogenous butyrate relates to epigenetic regulation and threat processing in PTSD. Together, these studies aim to uncover microbiome-epigenetic-neural pathways that could inform novel interventions targeting the persistence of traumatic memories."
 
   - name: "Short-chain fatty acids in anorexia nervosa"
     line: microbiota
@@ -232,6 +255,7 @@ projects:
 
   - name: "Food reward after bariatric surgery"
     line: appetite
+    status: completed
     tagline: "Dopamine and the endocannabinoid system in food reward"
     period: "2021 – 2025"
     summary: >-

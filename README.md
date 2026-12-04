@@ -90,6 +90,25 @@ The short text on the collapsed card is `tagline` and `summary`; everything unde
 what appears when someone clicks it — description, duration, funding, investigators, team and key
 publications. Add a paragraph by adding another `- "…"` line under `description:`.
 
+### Add your personal project
+
+A fellowship or young-investigator grant that is **yours** — awarded to you, as its holder — is
+a personal project. Add it to
+[`_data/projects.yml`](https://github.com/labgas/labgas.github.io/edit/main/_data/projects.yml)
+like any other project (copy BEACON as an example), with one extra line naming you exactly as on
+the Team page:
+
+```yaml
+  - name: "BEACON"
+    line: microbiota
+    holder: "Boushra Dalile"
+```
+
+It then appears in its research line on the Research page, labelled "Personal project", and as a
+filled chip in a **Personal projects** row at the top of your Team page entry. Do not also list
+it under your own `projects:` — it would show twice. Colleagues working on it do list it there,
+as for any project.
+
 ### Share a poster or talk
 
 Conference presentations are not added here. Push the PDF to the
@@ -356,6 +375,15 @@ Add `status: completed` to the project in `_data/projects.yml`:
 It then moves out of its research line into the **Completed projects** section at the bottom of
 the Research page. Keep `line` — it still records which research line the work belongs to. The
 project's anchor does not change, so team members' project chips keep working.
+
+### Personal projects
+
+`holder: "Given Family"` on a project in `_data/projects.yml` makes it a personal project —
+a fellowship or young-investigator grant held by one lab member. `_pages/research.md` labels its
+card "Personal project · Given Family"; `_pages/team.md` puts it in a "Personal projects" row,
+above "Projects", on that person's entry, in a filled chip (`.project-chip.is-personal`). The
+chip comes from `holder`, not from `team.yml`. `validate_site.py` fails on a `holder` who is not
+on the team. A personal project can also take `detail.supervisor`, shown under the PIs.
 
 ### About the harvest scripts
 

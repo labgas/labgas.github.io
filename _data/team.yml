@@ -419,8 +419,6 @@ members:
       - "During her Bachelor’s, she worked as a student assistant in Prof. Dr. Tineke Snijders’ team, where they studied multimodal speech processing using EEG. At the same time, she wrote her Bachelor’s thesis on the role of cognitive reserve as a protective factor in Alzheimer’s Disease, where she worked on existing data."
       - "For the completion of her Master’s, she will join Dr. Boushra Dalile’s research, together with Febe Vanherck, where they investigate the mechanisms underlying the effects of butyrate on PTSD, using fMRI and ELISA as key methods. Additionally, she will assist Annalena’s research on the effects of SCFAs on affective brain circuits and neuroepigenetics, using PET-CT. The data obtained will be used to write her Master’s thesis and thereby complete her MSc in Cognitive Neuroscience."
     projects:
-      # BEACON is not on the Research page yet; the chip resolves as soon as a
-      # project named "BEACON" is added there, since the anchor is its slug.
       - title: "BEACON"
         ref: "beacon"
       - title: "MoodBugs"
@@ -437,7 +435,6 @@ members:
       - "After moving to KU Leuven, she first got to know TARGID during one of her lab rotations, working with Ward Zadora where she was introduced to research on intestinal barrier function in chronic kidney disease using organoid-derived intestinal epithelial monolayers. This experience sparked her interest in the gut and its interactions with the rest of the body."
       - "Now in the second year of her Master’s, she is working on the BEACON project together with Anne-Sophie Nobel, under the supervision of Dr. Boushra Dalile. Within this project, they will investigate the role of butyrate in regulating threat learning, memory retrieval and chromatin modulation in human peripheral blood mononuclear cells (PBMCs)."
     projects:
-      # As for Anne-Sophie: resolves once BEACON is on the Research page.
       - title: "BEACON"
         ref: "beacon"
 

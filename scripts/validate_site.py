@@ -173,9 +173,14 @@ def check_expected_fields(data: dict) -> None:
 
     projects = (data.get("projects") or {}).get("projects", [])
     valid_lines = {"symptoms", "appetite", "microbiota"}
+    names = {m.get("name") for m in members}
     for p in projects:
         if p.get("line") not in valid_lines:
             fail(f"_data/projects.yml: {p.get('name')} has unknown line {p.get('line')!r}")
+        # `holder` is matched by exact name to put the Personal projects chip
+        # on that Team page entry; a typo would silently drop it.
+        if p.get("holder") and p["holder"] not in names:
+            fail(f"_data/projects.yml: {p.get('name')} has holder {p['holder']!r}, who is not in _data/team.yml")
     notes.append(f"projects: {len(projects)}")
 
     repos = (data.get("repos") or {}).get("repos", [])
