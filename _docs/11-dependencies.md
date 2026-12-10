@@ -136,28 +136,28 @@ dependency the script already has, but never create one.
 
 ### {{ repo[0] }}
 
-{{ repo[1].scripts | size }} scripts documented, generated {{ repo[1].generated | slice: 0, 10 }}.
-
-| Script | Domain | Depends on | Direct calls |
-|---|---|---|---:|
-{% for s in repo[1].scripts limit: 40 -%}
-| `{{ s.name }}` | {{ s.domain }} | {% for d in s.depends_on %}{{ d.repo }}{% unless forloop.last %}, {% endunless %}{% endfor %} | {{ s.n_direct }} |
-{% endfor %}
-
-{% if repo[1].scripts.size > 40 %}
+{% assign withdeps = repo[1].scripts | where_exp: "s", "s.depends_on.size > 0" -%}
+{%- assign nall = repo[1].scripts | size -%}
+{%- assign nwith = withdeps | size -%}
+{%- assign nwithout = nall | minus: nwith -%}
 {%- comment -%}
 The two repositories differ: LaBGAScore publishes DEPENDENCIES.md from its root on main,
 the CANlab fork from Second_level_analysis_template_scripts/ on master. A single hardcoded
 link 404s for one of them.
 {%- endcomment -%}
-{% if repo[0] == "CANlab_help_examples" %}
-{% assign depurl = "https://github.com/labgas/CANlab_help_examples/blob/master/Second_level_analysis_template_scripts/DEPENDENCIES.md" %}
-{% else %}
-{% assign depurl = "https://github.com/labgas/LaBGAScore/blob/main/DEPENDENCIES.md" %}
-{% endif %}
-Showing 40 of {{ repo[1].scripts | size }}. See
-[`DEPENDENCIES.md`]({{ depurl }}) for the rest.
-{% endif %}
+{%- if repo[0] == "CANlab_help_examples" -%}
+{%- assign depurl = "https://github.com/labgas/CANlab_help_examples/blob/master/Second_level_analysis_template_scripts/DEPENDENCIES.md" -%}
+{%- else -%}
+{%- assign depurl = "https://github.com/labgas/LaBGAScore/blob/main/DEPENDENCIES.md" -%}
+{%- endif %}
+{{ nwith }} of {{ nall }} scripts depend on another repository (generated {{ repo[1].generated | slice: 0, 10 }}).
+{% if nwithout > 0 %}The other {{ nwithout }} have no resolved dependency outside their own repository and are not listed here; [`DEPENDENCIES.md`]({{ depurl }}) has all {{ nall }}.{% else %}Full detail in [`DEPENDENCIES.md`]({{ depurl }}).{% endif %}
+
+| Script | Domain | Depends on | Direct calls |
+|---|---|---|---:|
+{% for s in withdeps -%}
+| `{{ s.name }}` | {{ s.domain }} | {% for d in s.depends_on %}{{ d.repo }}{% unless forloop.last %}, {% endunless %}{% endfor %} | {{ s.n_direct }} |
+{% endfor %}
 
 {% endfor %}
 {% else %}
