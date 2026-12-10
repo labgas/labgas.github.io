@@ -260,10 +260,10 @@ repos:
           - repo: "Neuroimaging_Pattern_Masks"
             calls: ["apply_all_signatures"]
   LaBGAScore:
-    generated: "2026-12-03T10:00:26"
+    generated: "2026-12-10T10:42:37"
     matlab: "2021a"
     repo: "LaBGAScore"
-    n_indexed_files: 168024
+    n_indexed_files: 168028
     scripts:
       - name: "LaBGAScore_atlas_binary_mask_from_atlas"
         path: "atlas_mask_tools/LaBGAScore_atlas_binary_mask_from_atlas.m"
@@ -387,6 +387,12 @@ repos:
         n_direct: 0
         n_caveats: 0
         depends_on: []
+      - name: "control_dep_map_inline_assign"
+        path: "clean/checker_positive_controls/control_dep_map_inline_assign.m"
+        domain: "clean"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
       - name: "control_mvpa_reg_cov_permutation"
         path: "clean/checker_positive_controls/control_mvpa_reg_cov_permutation.m"
         domain: "clean"
@@ -409,6 +415,12 @@ repos:
         depends_on: []
       - name: "control_use_before_def_guard"
         path: "clean/checker_positive_controls/control_use_before_def_guard.m"
+        domain: "clean"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
+      - name: "run_dep_map_control"
+        path: "clean/checker_positive_controls/run_dep_map_control.m"
         domain: "clean"
         n_direct: 0
         n_caveats: 0
@@ -1031,6 +1043,18 @@ repos:
         depends_on:
           - repo: "CanlabCore"
             calls: ["addblobs", "canlab_results_fmridisplay", "title_montage"]
+      - name: "LaBGAScore_c2a_region_file"
+        path: "secondlevel/functions/LaBGAScore_c2a_region_file.m"
+        domain: "secondlevel"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
+      - name: "LaBGAScore_cluster_key"
+        path: "secondlevel/functions/LaBGAScore_cluster_key.m"
+        domain: "secondlevel"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
       - name: "LaBGAScore_pdm_report"
         path: "secondlevel/functions/LaBGAScore_pdm_report.m"
         domain: "secondlevel"
@@ -1080,13 +1104,13 @@ repos:
       - name: "LaBGAScore_secondlevel_extractclusters_sessions"
         path: "secondlevel/scripts/LaBGAScore_secondlevel_extractclusters_sessions.m"
         domain: "secondlevel"
-        n_direct: 4
+        n_direct: 5
         n_caveats: 0
         depends_on:
           - repo: "CANlab_help_examples"
             calls: ["a_set_up_paths_always_run_first"]
           - repo: "CanlabCore"
-            calls: ["autolabel_regions_using_atlas", "extract_data", "region"]
+            calls: ["downsample_parcellation", "extract_data", "load_atlas", "region"]
       - name: "LaBGAScore_secondlevel_extractparcels_sessions"
         path: "secondlevel/scripts/LaBGAScore_secondlevel_extractparcels_sessions.m"
         domain: "secondlevel"
