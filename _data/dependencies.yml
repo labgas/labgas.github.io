@@ -8,10 +8,10 @@
 collected: "2026-12-10"
 repos:
   CANlab_help_examples:
-    generated: "2026-10-26T13:20:28"
+    generated: "2026-12-10T10:31:53"
     matlab: "2021a"
     repo: "CANlab_help_examples (LaBGAS fork)"
-    n_indexed_files: 167884
+    n_indexed_files: 168026
     scripts:
       - name: "a2_set_default_options"
         path: "Second_level_analysis_template_scripts/b_copy_to_local_scripts_dir_and_modify/a2_set_default_options.m"
@@ -51,7 +51,7 @@ repos:
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2f_run_MVPA_regression_single_trial.m"
         domain: "Second_level_analysis_template_scripts"
         n_direct: 23
-        n_caveats: 18
+        n_caveats: 20
         depends_on:
           - repo: "CanlabCore"
             calls: ["addblobs", "apply_mask", "canlab_results_fmridisplay", "fit", "fmri_mask_image", "line_plot_multisubject", "pipeline", "plot", "region", "resample_space", "rescale", "test", "threshold", "title_montage"]
@@ -63,7 +63,7 @@ repos:
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2g_run_multivariate_mediation_single_trial.m"
         domain: "Second_level_analysis_template_scripts"
         n_direct: 13
-        n_caveats: 4
+        n_caveats: 5
         depends_on:
           - repo: "CanlabCore"
             calls: ["apply_mask", "autolabel_regions_using_atlas", "fmri_mask_image", "get_wh_image", "history", "load_atlas", "montage", "region", "resample_space", "rescale", "title_montage"]
