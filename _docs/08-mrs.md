@@ -16,22 +16,43 @@ not where activity changes, but what the local neurochemistry is.
 
 The `mrs/` workflows are built on [**Osprey**](https://github.com/schorschinho/osprey), an open
 MRS analysis toolbox, which must be installed separately and added to the MATLAB path.
+[`mrs/README.md`](https://github.com/labgas/LaBGAScore/blob/main/mrs/README.md) is the reference: which scripts to copy into your study's `code/mrs` and
+adapt, how they hand off, what lands on disk, and the known traps.
+
+The templates cover unedited single-voxel PRESS from **Philips and GE**. There is no Siemens
+template yet.
 
 ## The workflow in outline
 
-1. **Load** raw spectroscopy data and the associated structural scan
-2. **Process** — coil combination, frequency and phase correction, eddy-current correction,
+1. **Organise** the raw spectroscopy data in BIDS (`LaBGAScore_prep_mrs2bids.m`), then run
+   Osprey per voxel through `LaBGAScore_mrs_run_osprey_Philips.m` or `…_GE.m`, which:
+2. **Load** raw spectroscopy data and the associated structural scan
+3. **Process** — coil combination, frequency and phase correction, eddy-current correction,
    averaging
-3. **Fit** the spectrum to a basis set to estimate metabolite concentrations
-4. **Segment and co-register** the voxel against the structural image, so tissue composition is
+4. **Fit** the spectrum to a basis set to estimate metabolite concentrations
+5. **Segment and co-register** the voxel against the structural image, so tissue composition is
    known
-5. **Quantify**, correcting for the grey matter, white matter and CSF fractions within the voxel
-6. **Export** to a table for statistical analysis
+6. **Quantify**, correcting for the grey matter, white matter and CSF fractions within the voxel
+7. **Export** to a table for statistical analysis, one per voxel
 
-Step 5 is not optional. A voxel containing more CSF has less tissue to generate signal, so
+The default quantification is tissue-corrected water-scaled (`quant_method =
+'TissCorrWaterScaled'`); creatine ratios (`'tCr'`) are the alternative. Tissue correction is
+not something to skip. A voxel containing more CSF has less tissue to generate signal, so
 uncorrected concentrations partly reflect voxel placement rather than neurochemistry — and voxel
 placement varies systematically with brain morphology, which can differ between the groups being
 compared.
+
+## Before you start
+
+- **Take fresh copies.** Nine defects were fixed on 2026-11-30 — the most important: subject
+  labels in the results table could shift onto another subject's results (now checked). Study
+  copies made before that date still carry them — see
+  [known limitations and traps](https://github.com/labgas/LaBGAScore/blob/main/mrs/README.md#known-limitations-and-traps). All existing results were
+  checked and are aligned.
+- **A voxel acquired twice in a session?** Choose the acquisition with `series2use` — see
+  [using a repeated acquisition](https://github.com/labgas/LaBGAScore/blob/main/mrs/README.md#using-a-repeated-acquisition).
+- **Privacy.** Philips SPAR files contain participant names and dates of birth. Never print or
+  share them — see [privacy](https://github.com/labgas/LaBGAScore/blob/main/mrs/README.md#privacy-spar-files-hold-names-and-dates-of-birth).
 
 ## Quality control
 

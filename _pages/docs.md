@@ -38,14 +38,16 @@ raw DICOM
    │
    └─ secondlevel/   group inference, MVPA, signature responses
                      │
-                     └─ CANlab batch system → date-stamped HTML reports
+                     └─ headless publish → date-stamped HTML reports with provenance
 ```
 
 Everything upstream of `secondlevel/` is owned by
-[LaBGAScore](https://github.com/labgas/LaBGAScore). Second-level analysis is a mix: the batch
-machinery and reporting come from the
-[CANlab_help_examples fork](https://github.com/labgas/CANlab_help_examples), while the
-multivariate pipelines (PLS-DA, PLSR, Elastic Net) are ours.
+[LaBGAScore](https://github.com/labgas/LaBGAScore). Second-level analysis is a mix: the template
+scripts come from the
+[CANlab_help_examples fork](https://github.com/labgas/CANlab_help_examples), built on the CANlab
+batch system, while much of what they call is ours, in LaBGAScore `secondlevel/`: the TFCE stack,
+region tables and display functions, extraction scripts, and the multivariate pipelines (PLS-DA,
+PLSR, Elastic Net).
 
 ## Working principles
 
@@ -53,7 +55,8 @@ A few conventions shape all of the below, and are worth knowing before you start
 
 **Scripts are templates, not a library.** LaBGAScore is copied into a study repository and
 adapted. Numbered prefixes (`s0`, `s1`, `s2` …) mark pipeline order. This keeps analysis code
-versioned with the study it belongs to.
+versioned with the study it belongs to. Build each study's copies from the current templates,
+not from another study's copies, which drift.
 
 **Reports are the deliverable.** Analyses end in date-stamped HTML containing the figures,
 statistics and the code that produced them. The point is that a result can be traced back months
@@ -75,11 +78,12 @@ git-annex — tracks both code and data, with code pushed to GitHub and data to
 | 3 · Group inference & reporting | [Second-level analysis]({{ '/docs/secondlevel/' | relative_url }}) |
 | Classification | [PLS-DA]({{ '/docs/mvpa-plsda/' | relative_url }}) |
 | Continuous prediction | [PLSR]({{ '/docs/mvpa-plsr/' | relative_url }}) |
-| Regularised regression | [Elastic Net]({{ '/docs/mvpa-enet/' | relative_url }}) |
-| Receptor and kinetic imaging | [PET]({{ '/docs/pet/' | relative_url }}) |
+| Sparse (regularised) classification | [Elastic Net]({{ '/docs/mvpa-enet/' | relative_url }}) |
+| Kinetic modelling of PET | [PET]({{ '/docs/pet/' | relative_url }}) |
 | Metabolite quantification | [MR spectroscopy]({{ '/docs/mrs/' | relative_url }}) |
 | Networks and representational similarity | [Connectivity & RSA]({{ '/docs/connectivity-rsa/' | relative_url }}) |
 | Parcellations, masks, signatures | [Atlases & masks]({{ '/docs/atlases-masks/' | relative_url }}) |
+| Which versions produced a result | [Dependencies & provenance]({{ '/docs/dependencies/' | relative_url }}) |
 
 {: .notice--warning}
 These pages summarise the repository as it stood when they were written. For anything

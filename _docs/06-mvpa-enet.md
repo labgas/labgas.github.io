@@ -61,6 +61,10 @@ is the single easiest way to get a result that will not replicate.
 | `alphaGrid` | `[0.05 0.1 0.25 0.5 0.75 0.9 1]` |
 | `lambdaGrid` | `logspace(-3, 1, 25)` |
 | `scale` | `'zscore'` — also `'center'`, `'none'` |
+| `tuneRule` | `'1se'` — inner-CV selection rule; also `'max'` |
+| `selectionTopK` | `min(20, max(3, ceil(0.25*p)))` — top-K window for `selectionFrequency` |
+| `globalFun` | `'mean'` — global baseline feature; also `'median'`, `'weighted'`, a function handle |
+| `doFinalModel` | `false` — optional full-data fit, for interpretation only |
 | `seed` | `1` |
 
 `alpha = 1` is pure lasso; lower values mix in ridge. The grid spans that continuum so the
@@ -90,18 +94,34 @@ can shift substantially between folds when predictors are correlated, and a feat
 the model in a third of folds should not be discussed as though it were a finding.
 
 **Inference** — `results.permutation_p`, `results.permutation_p_PR`; bootstrap
-`results.AUC_CI`; and `results.quickCV_observed`, a matched null distribution baseline.
+`results.AUC_CI`. `results.quickCV_observed` is the *observed* statistic from the same quick,
+tuned estimator that produces the permutation null; the p-value is computed against it, not
+against `results.AUC`, which stays the number to report
+([why](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README_ENet_neuroimaging_pipeline.md#the-p-value-uses-a-matched-estimator)).
 
 **Baselines** — in-sample `results.AUC_global`, `results.AUC_PR_global`; cross-validated
-`results.AUC_global_cv`, `results.AUC_PR_global_cv`, using the mean or median feature. Compare
-against the cross-validated versions.
+`results.AUC_global_cv`, `results.AUC_PR_global_cv`, using the feature chosen by `globalFun`.
+Compare against the cross-validated versions. Since 2026-12-02 these have their own
+permutation p (`results.permutation_p_global`), bootstrap CI (`results.AUC_global_CI`) and the
+paired model-minus-global difference (`results.deltaAUC`, `results.deltaAUC_CI`) — see
+[testing the global signal](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README_ENet_neuroimaging_pipeline.md#testing-the-global-signal-and-whether-the-pattern-adds-to-it).
 
 **Learning** — `results.learningSizes`, `results.learningAUC`.
 
 ## Plotting
 
-`README_ENet_plotting.md` covers performance distributions, permutation nulls, bootstrap
-intervals, selection-frequency and stability maps, and learning curves.
+The pipeline itself draws the permutation, bootstrap and learning-curve figures. The plotter,
+[`README_ENet_plotting.md`](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README_ENet_plotting.md), covers the feature-level figures:
+importance against robustness, weight and stability maps on brain slices, the top-weighted
+features, feature stability, and histograms of the selected alpha and lambda.
+
+## Running it on ROI data
+
+For ROI averages saved by the second-level `prep_3a`, the runner script
+`secondlevel/scripts/LaBGAScore_secondlevel_roi_run_plot_PLS_ENet_pipeline.m` (PLS-DA and
+Elastic Net) loads the data, runs the pipeline and the plotter, and writes one output subfolder
+per `results_suffix`. **Study copies made before 2026-12-03 picked the wrong contrast whenever
+`cons2analyze` was not `1:n`**; take a fresh copy.
 
 ---
 

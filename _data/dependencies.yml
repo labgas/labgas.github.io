@@ -5,7 +5,7 @@
 # regenerate in the source repository with LaBGAScore_dep_report and
 # commit that, then re-run this script.
 
-collected: "2026-10-26"
+collected: "2026-12-10"
 repos:
   CANlab_help_examples:
     generated: "2026-10-26T13:20:28"
@@ -260,26 +260,26 @@ repos:
           - repo: "Neuroimaging_Pattern_Masks"
             calls: ["apply_all_signatures"]
   LaBGAScore:
-    generated: "2026-10-26T09:33:45"
+    generated: "2026-12-03T10:00:26"
     matlab: "2021a"
     repo: "LaBGAScore"
-    n_indexed_files: 167884
+    n_indexed_files: 168024
     scripts:
       - name: "LaBGAScore_atlas_binary_mask_from_atlas"
         path: "atlas_mask_tools/LaBGAScore_atlas_binary_mask_from_atlas.m"
         domain: "atlas_mask_tools"
-        n_direct: 6
-        n_caveats: 4
+        n_direct: 7
+        n_caveats: 5
         depends_on:
           - repo: "CANlab_help_examples"
             calls: ["a_set_up_paths_always_run_first"]
           - repo: "CanlabCore"
-            calls: ["fmri_mask_image", "load_atlas", "merge_atlases", "select_atlas_subset", "threshold"]
+            calls: ["fmri_mask_image", "load_atlas", "merge_atlases", "num_regions", "select_atlas_subset", "threshold"]
       - name: "LaBGAScore_atlas_rois_from_atlas"
         path: "atlas_mask_tools/LaBGAScore_atlas_rois_from_atlas.m"
         domain: "atlas_mask_tools"
         n_direct: 10
-        n_caveats: 4
+        n_caveats: 5
         depends_on:
           - repo: "CANlab_help_examples"
             calls: ["a_set_up_paths_always_run_first"]
@@ -457,6 +457,30 @@ repos:
         n_direct: 0
         n_caveats: 0
         depends_on: []
+      - name: "DWI2SMI"
+        path: "dwi/DWI2SMI.m"
+        domain: "dwi"
+        n_direct: 1
+        n_caveats: 0
+        depends_on:
+          - repo: "SMI"
+            calls: ["SMI"]
+      - name: "LaBGAScore_brain_figure"
+        path: "figures/LaBGAScore_brain_figure.m"
+        domain: "figures"
+        n_direct: 25
+        n_caveats: 15
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["addblobs", "apply_mask", "atlas2region", "canlab_colormap", "canlab_get_underlay_image", "canlab_results_fmridisplay", "extract_data", "fmri_data", "fmri_mask_image", "fmridisplay", "legend", "lightRestoreSingle", "load_atlas", "montage", "num_regions", "reconstruct_image", "region", "region2imagevec", "resample_space", "scn_standard_colors", "select_atlas_subset", "split", "surface", "threshold", "title_montage"]
+      - name: "LaBGAScore_brain_figure_example"
+        path: "figures/LaBGAScore_brain_figure_example.m"
+        domain: "figures"
+        n_direct: 7
+        n_caveats: 1
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["bayes", "estimateBayesFactor", "fmri_mask_image", "load_atlas", "load_image_set", "select_atlas_subset", "threshold"]
       - name: "canlabCmap"
         path: "figures/canlabCmap.m"
         domain: "figures"
@@ -512,11 +536,11 @@ repos:
       - name: "LaBGAScore_firstlevel_s1b_fit_phMRI_model"
         path: "firstlevel/LaBGAScore_firstlevel_s1b_fit_phMRI_model.m"
         domain: "firstlevel"
-        n_direct: 4
-        n_caveats: 1
+        n_direct: 5
+        n_caveats: 4
         depends_on:
           - repo: "spm12"
-            calls: ["cfg_dep", "spm", "spm_jobman", "spm_select"]
+            calls: ["cfg_dep", "fname", "spm", "spm_jobman", "spm_select"]
       - name: "LaBGAScore_firstlevel_s2_fit_model"
         path: "firstlevel/LaBGAScore_firstlevel_s2_fit_model.m"
         domain: "firstlevel"
@@ -544,11 +568,11 @@ repos:
       - name: "LaBGAScore_firstlevel_s2b_phMRI_covar_contrasts"
         path: "firstlevel/LaBGAScore_firstlevel_s2b_phMRI_covar_contrasts.m"
         domain: "firstlevel"
-        n_direct: 2
-        n_caveats: 2
+        n_direct: 3
+        n_caveats: 5
         depends_on:
           - repo: "spm12"
-            calls: ["contrasts", "spm_jobman"]
+            calls: ["contrasts", "fname", "spm_jobman"]
       - name: "LaBGAScore_firstlevel_s3_diagnose_model"
         path: "firstlevel/LaBGAScore_firstlevel_s3_diagnose_model.m"
         domain: "firstlevel"
@@ -621,7 +645,7 @@ repos:
         path: "juspace/LaBGAScore_prep_juspace_input.m"
         domain: "juspace"
         n_direct: 8
-        n_caveats: 4
+        n_caveats: 5
         depends_on:
           - repo: "CANlab_help_examples"
             calls: ["a_set_up_paths_always_run_first"]
@@ -921,7 +945,7 @@ repos:
         path: "pet/scripts/LaBGAScore_pet_run_plot_PLS_ENet_pipeline.m"
         domain: "pet"
         n_direct: 6
-        n_caveats: 2
+        n_caveats: 3
         depends_on:
           - repo: "CanlabCore"
             calls: ["downsample_parcellation", "fmri_data", "load_atlas", "remove_atlas_region", "resample_space", "write"]
@@ -1043,6 +1067,16 @@ repos:
         depends_on:
           - repo: "spm12"
             calls: ["MA_model_space"]
+      - name: "LaBGAScore_secondlevel_extract_direction"
+        path: "secondlevel/scripts/LaBGAScore_secondlevel_extract_direction.m"
+        domain: "secondlevel"
+        n_direct: 9
+        n_caveats: 1
+        depends_on:
+          - repo: "CANlab_help_examples"
+            calls: ["a_set_up_paths_always_run_first"]
+          - repo: "CanlabCore"
+            calls: ["autolabel_regions_using_atlas", "downsample_parcellation", "extract_data", "get_wh_image", "group", "load_atlas", "region", "threshold"]
       - name: "LaBGAScore_secondlevel_extractclusters_sessions"
         path: "secondlevel/scripts/LaBGAScore_secondlevel_extractclusters_sessions.m"
         domain: "secondlevel"
@@ -1067,7 +1101,7 @@ repos:
         path: "secondlevel/scripts/LaBGAScore_secondlevel_mvpa_beta_maps_conn.m"
         domain: "secondlevel"
         n_direct: 18
-        n_caveats: 17
+        n_caveats: 18
         depends_on:
           - repo: "CanlabCore"
             calls: ["addblobs", "canlab_results_fmridisplay", "fit", "fmri_data", "fmri_mask_image", "pipeline", "plot", "predict", "region", "test", "title_montage"]
@@ -1087,7 +1121,7 @@ repos:
         path: "secondlevel/scripts/LaBGAScore_secondlevel_roi_run_plot_PLSR_pipeline.m"
         domain: "secondlevel"
         n_direct: 4
-        n_caveats: 1
+        n_caveats: 2
         depends_on:
           - repo: "CANlab_help_examples"
             calls: ["a_set_up_paths_always_run_first"]
@@ -1097,7 +1131,7 @@ repos:
         path: "secondlevel/scripts/LaBGAScore_secondlevel_roi_run_plot_PLS_ENet_pipeline.m"
         domain: "secondlevel"
         n_direct: 4
-        n_caveats: 1
+        n_caveats: 2
         depends_on:
           - repo: "CANlab_help_examples"
             calls: ["a_set_up_paths_always_run_first"]
@@ -1173,6 +1207,12 @@ repos:
         n_direct: 0
         n_caveats: 0
         depends_on: []
+      - name: "computeGlobalFeature"
+        path: "secondlevel/functions/computeGlobalFeature.m"
+        domain: "secondlevel"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
       - name: "dice_statistic_image"
         path: "secondlevel/functions/dice_statistic_image.m"
         domain: "secondlevel"
@@ -1205,14 +1245,26 @@ repos:
         depends_on:
           - repo: "CanlabCore"
             calls: ["training"]
+      - name: "globalBaselineInference"
+        path: "secondlevel/functions/globalBaselineInference.m"
+        domain: "secondlevel"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
+      - name: "globalBootstrapOOB"
+        path: "secondlevel/functions/globalBootstrapOOB.m"
+        domain: "secondlevel"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
       - name: "group_tfce_from_subject_maps"
         path: "secondlevel/functions/group_tfce_from_subject_maps.m"
         domain: "secondlevel"
-        n_direct: 2
+        n_direct: 1
         n_caveats: 0
         depends_on:
           - repo: "CanlabCore"
-            calls: ["group", "statistic_image"]
+            calls: ["statistic_image"]
       - name: "logitSafe"
         path: "secondlevel/functions/logitSafe.m"
         domain: "secondlevel"
@@ -1365,7 +1417,7 @@ repos:
         path: "secondlevel/functions/thresholded_fmri_data_from_pval_nii.m"
         domain: "secondlevel"
         n_direct: 6
-        n_caveats: 5
+        n_caveats: 6
         depends_on:
           - repo: "CanlabCore"
             calls: ["apply_mask", "autolabel_regions_using_atlas", "region", "statistic_image", "threshold"]

@@ -79,10 +79,17 @@ metrics are.
 `results.stabilityZ`, `results.signStability`.
 
 **Inference** — `results.permutation_p`, `results.permutation_p_PR`, `results.permAUC`;
-bootstrap `results.AUC_CI`, `results.bootAUC`.
+bootstrap `results.AUC_CI`, `results.bootAUC`. The permutation p is computed against the
+matched estimator `results.quickCV_observed`, not against `results.AUC`, which stays the number
+to report as performance; p-values from runs before this fix are inflated — see
+[the p-value uses a matched estimator](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README_PLSDA_neuroimaging_pipeline.md#the-p-value-uses-a-matched-estimator).
 
-**Baseline** — `results.AUC_global_cv`, `results.AUC_PR_global_cv`, a cross-validated global
-model to compare against.
+**Baseline** — `results.AUC_global_cv`, `results.AUC_PR_global_cv`: a cross-validated model on a
+single global feature (`opts.globalFun`: mean, median, weighted, or your own function). Since
+2026-12-02 it has its own inference: `results.permutation_p_global`, `results.AUC_global_CI`,
+and the paired model-minus-global difference `results.deltaAUC` with `results.deltaAUC_CI` —
+is there a global effect at all, and does the pattern add to it? See
+[testing the global signal](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README_PLSDA_neuroimaging_pipeline.md#testing-the-global-signal-and-whether-the-pattern-adds-to-it).
 
 **Learning** — `results.learningSizes`, `results.learningAUC`.
 
@@ -90,14 +97,25 @@ model to compare against.
 
 For within-subject designs where observations are paired — the same participants under two
 conditions — use the paired variant, documented in
-`README_PLSDA_paired_neuroimaging_pipeline.md`. Cross-validation must split by *subject* rather
+[`README_PLSDA_paired_neuroimaging_pipeline.md`](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README_PLSDA_paired_neuroimaging_pipeline.md)
+(it has no bootstrap, learning curve or global baseline). Cross-validation must split by *subject* rather
 than by observation; splitting a pair across training and test folds leaks the subject's data
 into its own prediction and inflates performance.
 
 ## Plotting
 
-`README_PLSDA_plotting.md` covers the figures: performance distributions across repeats,
-permutation nulls, bootstrap intervals, feature weight maps and learning curves.
+The pipeline itself draws the permutation, bootstrap and learning-curve figures. The plotter,
+[`README_PLSDA_plotting.md`](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README_PLSDA_plotting.md), covers the feature-level figures:
+VIP against stability, LV, VIP and stability maps on brain slices, the top-weighted features and
+sign stability, plus a table and NIfTI maps of the robust contributors.
+
+## Running it on ROI data
+
+For ROI averages saved by the second-level `prep_3a`, the runner script
+`secondlevel/scripts/LaBGAScore_secondlevel_roi_run_plot_PLS_ENet_pipeline.m` (PLS-DA and
+Elastic Net) loads the data, runs the pipeline and the plotter, and writes one output subfolder
+per `results_suffix`. **Study copies made before 2026-12-03 picked the wrong contrast whenever
+`cons2analyze` was not `1:n`**; take a fresh copy.
 
 For rendering weight maps on brains, use the CANlab visualisation methods — see the
 [visualisation walkthroughs](https://canlab.github.io/walkthroughs/) and the

@@ -10,8 +10,9 @@ excerpt: "Atlas and mask generation, ready-made brain templates, and the CANlab 
   <span><strong>Depends on</strong> Neuroimaging_Pattern_Masks</span>
 </div>
 
-`atlas_mask_tools/` holds atlas and mask generation utilities together with ready-made brain
-templates for the regions we return to repeatedly.
+`atlas_mask_tools/` holds two scripts that build masks and ROI sets from atlas parcels, and a
+library of ready-made gray-matter and whole-brain masks plus one MNI152 template for display.
+[`atlas_mask_tools/README.md`](https://github.com/labgas/LaBGAScore/blob/main/atlas_mask_tools/README.md) is the reference.
 
 <div class="canlab-note" markdown="1">
 **Most of what you need is already in CANlab.**
@@ -25,15 +26,23 @@ mask only when nothing suitable exists.
 
 ## What we build on top
 
-The tooling here covers the cases our work needs that a general atlas does not supply:
+- **A binary mask** from atlas parcels (`LaBGAScore_atlas_binary_mask_from_atlas.m`) — to
+  restrict an analysis to a region, e.g. an SVM inside a reward mask.
+- **A set of ROIs** (`LaBGAScore_atlas_rois_from_atlas.m`) — to report one value per region,
+  e.g. an ROI analysis with eight a priori targets. The second-level `prep_3a` loads it by name
+  — see [who consumes the output](https://github.com/labgas/LaBGAScore/blob/main/atlas_mask_tools/README.md#who-consumes-the-output).
 
-- **Study-specific ROI masks**, particularly for brainstem and hypothalamic regions central to
-  gut-brain signalling — the nucleus of the solitary tract, for example, which is small enough
-  that atlas choice materially affects whether an effect is detectable
-- **Combining or restricting atlases** — intersecting a parcellation with a group-level mask so
-  that regions with poor coverage do not silently contribute
-- **Templates** for repeated use across studies, so the same anatomical definition is applied
-  consistently rather than redrawn per project
+Both are worked examples built on one study's reward regions: keep the structure, rewrite the
+atlas names and labels for yours. Regions can be drawn from any of an atlas's three granularity
+levels, and since 2026-11-26 a level may be left empty; `strict_labels` stops a label that matches
+nothing, and `prob_threshold` sets the probability threshold — see
+[granularity levels](https://github.com/labgas/LaBGAScore/blob/main/atlas_mask_tools/README.md#granularity-levels).
+
+**Choosing a bundled mask.** A higher trailing number means a sparser mask. The usual choices are
+`gm_mask_canlab2023_coarse_fmriprep20_0_20` (gray matter, 2 mm, second level) and
+`brain_mask_fmriprep20_template_1000` (whole brain) — see
+[choosing a mask](https://github.com/labgas/LaBGAScore/blob/main/atlas_mask_tools/README.md#choosing-a-mask). Build region-specific masks with the scripts rather than
+hand-editing an existing one, so the parcel provenance is saved with it.
 
 ## Coverage matters here
 
@@ -59,5 +68,6 @@ The batch pipeline produces a dedicated signature response report. See
 
 ---
 
+**Next:** [Dependencies & provenance]({{ '/docs/dependencies/' | relative_url }})
 [Source: `atlas_mask_tools/`](https://github.com/labgas/LaBGAScore/tree/main/atlas_mask_tools){: .btn .btn--inverse}
 [CANlab pattern masks](https://github.com/canlab/Neuroimaging_Pattern_Masks){: .btn .btn--inverse}

@@ -40,6 +40,13 @@ Freedman-Lane matters when covariates are in the model: it permutes the residual
 outcome after regressing out nuisance variables, rather than permuting the outcome itself, which
 keeps the null distribution valid in the presence of covariates.
 
+**`opts.residualizeY`.** With the default `false`, the model predicts total Y from
+confound-free X, so Q² is deflated by whatever the covariates explain. With `true`, Y is
+residualised fold-wise too and Q² becomes a *partial* Q². The two are not comparable. Runs with
+`true` from before 2026-12-02 computed their permutation p, `Q2_CI` and learning curve on raw Y
+and should be rerun — see
+[residualizing the outcome](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README_PLSR_neuroimaging_pipeline.md#residualizing-the-outcome-plsr-only).
+
 ## Options and defaults
 
 | Option | Default |
@@ -76,7 +83,14 @@ and subject IDs let you show the spread across repeats honestly rather than coll
 `results.stabilityZ`, `results.signStability`.
 
 **Inference** — `results.allpermQ2`, `results.permutation_p`; bootstrap `results.allbootQ2`,
-`results.Q2_CI`.
+`results.Q2_CI`. The permutation p is computed against the matched estimator
+`results.quickCV_observed`, not `results.Q2`
+([why](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README_PLSR_neuroimaging_pipeline.md#the-p-value-uses-a-matched-estimator)).
+
+**Baseline** — `results.Q2_global_cv`, with, since 2026-12-02, its own permutation p
+(`results.permutation_p_global`), bootstrap CI (`results.Q2_global_CI`) and the paired
+model-minus-global difference (`results.deltaQ2`, `results.deltaQ2_CI`) — see
+[testing the global signal](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README_PLSR_neuroimaging_pipeline.md#testing-the-global-signal-and-whether-the-pattern-adds-to-it).
 
 **Learning** — `results.learningSizes`, `results.learningQ2`.
 
@@ -87,9 +101,16 @@ final model is fitted on all data and its fit is not a generalisation estimate.
 
 ## Plotting
 
-`README_PLSR_plotting.md` covers observed-versus-predicted plots, permutation nulls, bootstrap
-intervals, VIP and stability maps, and learning curves. Brain rendering of weight maps uses the
-CANlab [visualisation tools](https://canlab.github.io/walkthroughs/).
+[`README_PLSR_plotting.md`](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README_PLSR_plotting.md) covers observed-versus-predicted plots,
+permutation nulls, bootstrap intervals, VIP and stability maps, and learning curves. Brain
+rendering of weight maps uses the CANlab [visualisation tools](https://canlab.github.io/walkthroughs/).
+
+## Running it on ROI data
+
+For ROI averages saved by the second-level `prep_3a`, use the runner
+`secondlevel/scripts/LaBGAScore_secondlevel_roi_run_plot_PLSR_pipeline.m`. It writes one output
+subfolder per `results_suffix`. **Study copies made before 2026-12-03 picked the wrong contrast
+whenever `cons2analyze` was not `1:n`**; take a fresh copy.
 
 ---
 
