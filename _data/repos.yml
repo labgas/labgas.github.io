@@ -6,7 +6,7 @@
 # `updated` is the last-push date observed when this index was compiled;
 # it is indicative only — GitHub is always the source of truth.
 
-compiled: "2026-12-11"
+compiled: "2026-12-14"
 
 repos:
   # --- Methods ----------------------------------------------------------
