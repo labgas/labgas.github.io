@@ -5,13 +5,13 @@
 # regenerate in the source repository with LaBGAScore_dep_report and
 # commit that, then re-run this script.
 
-collected: "2026-12-10"
+collected: "2026-12-15"
 repos:
   CANlab_help_examples:
-    generated: "2026-12-10T10:31:53"
+    generated: "2026-12-15T12:48:22"
     matlab: "2021a"
     repo: "CANlab_help_examples (LaBGAS fork)"
-    n_indexed_files: 168026
+    n_indexed_files: 168032
     scripts:
       - name: "a2_set_default_options"
         path: "Second_level_analysis_template_scripts/b_copy_to_local_scripts_dir_and_modify/a2_set_default_options.m"
@@ -145,6 +145,12 @@ repos:
         depends_on:
           - repo: "CanlabCore"
             calls: ["algorithm", "bootstrap", "crossval", "cv_scorer", "cv_splitter", "permutation_test", "predictive_model", "weight_map_object"]
+      - name: "mvpa_reg_cov_require_resampling_fix"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/mvpa_reg_cov_require_resampling_fix.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
       - name: "mvpa_reg_cov_stability_from_boot"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/mvpa_reg_cov_stability_from_boot.m"
         domain: "Second_level_analysis_template_scripts"
