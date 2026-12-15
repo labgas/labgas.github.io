@@ -270,7 +270,7 @@ So the flow has three steps, in this order, and skipping the middle one is the u
    ```
 
 It collects from two sources: `LaBGAScore` (repo root, `main`) and `CANlab_help_examples`
-(`Second_level_analysis_template_scripts/`, `master` — that folder's 20 maintained scripts, not
+(`Second_level_analysis_template_scripts/`, `master` — that folder's 26 maintained files (20 scripts plus six `mvpa_reg_cov_*` helpers), not
 the ~113 present). If a repository's `dependencies.yml` is stale or missing the script says so
 for a human to fix upstream; it deliberately cannot repair it here.
 
