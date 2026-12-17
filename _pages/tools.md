@@ -57,7 +57,7 @@ shared library.
 
 Scripts carry numbered prefixes (`s0`, `s1`, `s2` …) marking the order of the pipeline stages.
 LaBGAScore has versioned releases (currently
-[v3.1.0](https://github.com/labgas/LaBGAScore/releases)); to cite it, use the version you
+[v3.2.0](https://github.com/labgas/LaBGAScore/releases)); to cite it, use the version you
 used, as given in its [`CITATION.cff`](https://github.com/labgas/LaBGAScore/blob/main/CITATION.cff).
 
 | Folder | Purpose |

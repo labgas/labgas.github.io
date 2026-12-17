@@ -174,7 +174,7 @@ and produced the wrong answer. Read it before you adapt your first template.
 ## Citing LaBGAScore
 
 LaBGAScore has versioned releases (currently
-[v3.1.0](https://github.com/labgas/LaBGAScore/releases)); cite the version you used, as given in
+[v3.2.0](https://github.com/labgas/LaBGAScore/releases)); cite the version you used, as given in
 its [`CITATION.cff`](https://github.com/labgas/LaBGAScore/blob/main/CITATION.cff) (GitHub's
 "Cite this repository" button reads it).
 
