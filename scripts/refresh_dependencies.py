@@ -36,8 +36,8 @@ DEPS_YML = os.path.join(ROOT, "_data", "dependencies.yml")
 
 # Repository -> (branch, path to its dependencies.yml). CANlab_help_examples
 # publishes from Second_level_analysis_template_scripts/ rather than the repo
-# root, because the file documents that folder's 28 maintained files (21
-# scripts, six mvpa_reg_cov_* helpers and plugin_resample_mask_to_data) and
+# root, because the file documents that folder's 29 maintained files (21
+# scripts, six mvpa_reg_cov_* helpers and two plugin_ helpers) and
 # nothing else in the repository.
 SOURCES = {
     "LaBGAScore": ("main", "dependencies.yml"),

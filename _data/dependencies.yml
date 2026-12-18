@@ -8,10 +8,10 @@
 collected: "2026-12-18"
 repos:
   CANlab_help_examples:
-    generated: "2026-12-18T14:06:06"
+    generated: "2026-12-18T17:23:31"
     matlab: "2021a"
     repo: "CANlab_help_examples (LaBGAS fork)"
-    n_indexed_files: 168047
+    n_indexed_files: 168044
     scripts:
       - name: "a2_set_default_options"
         path: "Second_level_analysis_template_scripts/b_copy_to_local_scripts_dir_and_modify/a2_set_default_options.m"
@@ -112,11 +112,11 @@ repos:
       - name: "e1_corr_patterns"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/e1_corr_patterns.m"
         domain: "Second_level_analysis_template_scripts"
-        n_direct: 11
+        n_direct: 9
         n_caveats: 0
         depends_on:
           - repo: "CanlabCore"
-            calls: ["addblobs", "apply_mask", "canlab_results_fmridisplay", "fmri_mask_image", "load_atlas", "region", "resample_space", "searchlight_correlation", "threshold", "title_montage"]
+            calls: ["addblobs", "apply_mask", "canlab_results_fmridisplay", "fmri_mask_image", "load_atlas", "region", "threshold", "title_montage"]
           - repo: "LaBGAScore"
             calls: ["plugin_set_figure_size"]
       - name: "h_signature_responses_group_diff"
@@ -185,6 +185,14 @@ repos:
         depends_on:
           - repo: "CanlabCore"
             calls: ["compare_space", "resample_space"]
+      - name: "plugin_searchlight_correlation"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/plugin_searchlight_correlation.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 2
+        n_caveats: 0
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["replace_empty", "statistic_image"]
       - name: "prep_1_set_conditions_contrasts_colors"
         path: "Second_level_analysis_template_scripts/b_copy_to_local_scripts_dir_and_modify/prep_1_set_conditions_contrasts_colors.m"
         domain: "Second_level_analysis_template_scripts"
