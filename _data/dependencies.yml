@@ -8,10 +8,10 @@
 collected: "2026-12-19"
 repos:
   CANlab_help_examples:
-    generated: "2026-12-19T08:40:04"
+    generated: "2026-12-19T12:33:26"
     matlab: "2021a"
     repo: "CANlab_help_examples (LaBGAS fork)"
-    n_indexed_files: 168044
+    n_indexed_files: 168045
     scripts:
       - name: "a2_set_default_options"
         path: "Second_level_analysis_template_scripts/b_copy_to_local_scripts_dir_and_modify/a2_set_default_options.m"
@@ -30,11 +30,11 @@ repos:
       - name: "c2_SVM_contrasts_masked"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2_SVM_contrasts_masked.m"
         domain: "Second_level_analysis_template_scripts"
-        n_direct: 13
-        n_caveats: 1
+        n_direct: 14
+        n_caveats: 3
         depends_on:
           - repo: "CanlabCore"
-            calls: ["barplot_columns", "colormap_tor", "create_figure", "fmri_mask_image", "load_atlas", "montage", "print_matrix", "region", "roc_plot", "threshold", "title_montage"]
+            calls: ["barplot_columns", "colormap_tor", "create_figure", "fmri_mask_image", "load_atlas", "montage", "print_matrix", "region", "roc_plot", "size", "threshold", "title_montage"]
           - repo: "LaBGAScore"
             calls: ["plugin_set_figure_size", "thresholded_fmri_data_from_statistic_image"]
       - name: "c2a_second_level_regression"
@@ -329,6 +329,16 @@ repos:
         depends_on:
           - repo: "CanlabCore"
             calls: ["fit", "predictive_model", "weight_map_object"]
+      - name: "svm_contrasts_searchlight"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_contrasts_searchlight.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 2
+        n_caveats: 0
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["statistic_image"]
+          - repo: "LaBGAScore"
+            calls: ["tfce_volume"]
   LaBGAScore:
     generated: "2026-12-17T16:06:54"
     matlab: "2021a"

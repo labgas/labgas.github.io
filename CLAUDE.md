@@ -76,7 +76,7 @@ needs MATLAB, and GitHub Actions has none. So:
 3. Only then run `python scripts/refresh_dependencies.py` here.
 
 Sources: `LaBGAScore` (root, `main`) and `CANlab_help_examples`
-(`Second_level_analysis_template_scripts/`, `master` — that folder's 34 maintained files (21 scripts, six `mvpa_reg_cov_*` helpers, five `svm_contrasts_*` helpers, `plugin_resample_mask_to_data` and `plugin_searchlight_correlation`),
+(`Second_level_analysis_template_scripts/`, `master` — that folder's 35 maintained files (21 scripts, six `mvpa_reg_cov_*` helpers, six `svm_contrasts_*` helpers, `plugin_resample_mask_to_data` and `plugin_searchlight_correlation`),
 not the ~113 present). The `collected:` date at the top of the file says when it last ran; if
 it predates a change in a source repo, the page is behind.
 
