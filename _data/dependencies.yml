@@ -5,10 +5,10 @@
 # regenerate in the source repository with LaBGAScore_dep_report and
 # commit that, then re-run this script.
 
-collected: "2026-12-18"
+collected: "2026-12-19"
 repos:
   CANlab_help_examples:
-    generated: "2026-12-18T17:23:31"
+    generated: "2026-12-19T08:40:04"
     matlab: "2021a"
     repo: "CANlab_help_examples (LaBGAS fork)"
     n_indexed_files: 168044
@@ -30,11 +30,11 @@ repos:
       - name: "c2_SVM_contrasts_masked"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2_SVM_contrasts_masked.m"
         domain: "Second_level_analysis_template_scripts"
-        n_direct: 12
+        n_direct: 13
         n_caveats: 1
         depends_on:
           - repo: "CanlabCore"
-            calls: ["barplot_columns", "colormap_tor", "create_figure", "load_atlas", "montage", "print_matrix", "region", "roc_plot", "threshold", "title_montage"]
+            calls: ["barplot_columns", "colormap_tor", "create_figure", "fmri_mask_image", "load_atlas", "montage", "print_matrix", "region", "roc_plot", "threshold", "title_montage"]
           - repo: "LaBGAScore"
             calls: ["plugin_set_figure_size", "thresholded_fmri_data_from_statistic_image"]
       - name: "c2a_second_level_regression"
@@ -248,11 +248,11 @@ repos:
       - name: "prep_3c_run_SVMs_on_contrasts_masked"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/prep_3c_run_SVMs_on_contrasts_masked.m"
         domain: "Second_level_analysis_template_scripts"
-        n_direct: 23
+        n_direct: 22
         n_caveats: 5
         depends_on:
           - repo: "CanlabCore"
-            calls: ["apply_mask", "enforce_variable_types", "fit", "fmri_mask_image", "group", "montage", "pipeline", "region", "resample_space", "searchlight_disti_Lukas", "sec2hms", "stability_selection", "title_montage", "trim_mask"]
+            calls: ["apply_mask", "enforce_variable_types", "fit", "fmri_mask_image", "group", "montage", "pipeline", "region", "searchlight_disti_Lukas", "sec2hms", "stability_selection", "title_montage", "trim_mask"]
           - repo: "LaBGAScore"
             calls: ["LaBGAScore_smart_parallel_pool_setup", "plugin_set_figure_size"]
           - repo: "ooFmriDataObjML"
@@ -291,6 +291,44 @@ repos:
             calls: ["apply_nps"]
           - repo: "Neuroimaging_Pattern_Masks"
             calls: ["apply_all_signatures"]
+      - name: "svm_contrasts_benchmark"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_contrasts_benchmark.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 4
+        n_caveats: 2
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["fit", "fmri_mask_image", "predict", "predictive_model"]
+      - name: "svm_contrasts_benchmark_C"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_contrasts_benchmark_C.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 5
+        n_caveats: 2
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["fit", "fmri_mask_image", "predict", "predictive_model", "voxel2mm"]
+      - name: "svm_contrasts_cross_classify"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_contrasts_cross_classify.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
+      - name: "svm_contrasts_get_data"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_contrasts_get_data.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 4
+        n_caveats: 1
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["apply_mask", "enforce_variable_types", "group", "trim_mask"]
+      - name: "svm_contrasts_predictive_model"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_contrasts_predictive_model.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 3
+        n_caveats: 1
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["fit", "predictive_model", "weight_map_object"]
   LaBGAScore:
     generated: "2026-12-17T16:06:54"
     matlab: "2021a"
