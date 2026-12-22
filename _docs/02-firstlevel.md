@@ -41,8 +41,8 @@ Decisions that matter here:
 
 - **Which conditions are modelled**, and which are collapsed
 - **Which confounds enter the model** — fMRIPrep offers far more than any single model should
-  use. The LaBGAS default is 24 head-motion parameters, the global CSF signal and spike
-  regressors, applied uniformly across subjects — see
+  use. The LaBGAS default is 12 head-motion parameters (24 with their squares, optional), the
+  global CSF signal and spike regressors, applied uniformly across subjects — see
   [the noise model](https://github.com/labgas/LaBGAScore/blob/main/firstlevel/README.md#the-noise-model)
 - **High-pass filtering and autocorrelation modelling** — LaBGAS uses a 180 s high-pass filter
   and leaves SPM's AR(1) off — see

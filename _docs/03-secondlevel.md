@@ -127,7 +127,7 @@ BF10 = exp(value/2).
 Threshold-free cluster enhancement with permutation testing is an option (`doTFCE`, off by
 default because the permutations take time); when it is on, FWE is the reported correction.
 It also handles a continuous predictor, with nuisance covariates handled by Freedman–Lane — see
-[a note on TFCE](https://github.com/labgas/CANlab_help_examples/blob/master/Second_level_analysis_template_scripts/README.md#a-note-on-tfce). Do not put an extent threshold on TFCE.
+[TFCE](https://github.com/labgas/CANlab_help_examples/blob/master/Second_level_analysis_template_scripts/README.md#tfce). Do not put an extent threshold on TFCE.
 
 For the small families of tests in ROI and neurotransmitter tables, the reported correction is
 Storey's q with the chosen π₀ estimator.
@@ -146,12 +146,12 @@ One line each; the details are in the linked docs.
 - **MVPA on a covariate** — `prep_3a` can predict a continuous between-subject variable from
   the maps, with a choice of engine (`mvpa_engine`, default `tuned_nested`), masked features,
   and pattern inference in `c2a` — see
-  [MVPA on a covariate](https://github.com/labgas/CANlab_help_examples/blob/master/Second_level_analysis_template_scripts/README.md#mvpa-on-a-covariate-engines-masking-and-pattern-inference).
+  [MVPA on a covariate](https://github.com/labgas/CANlab_help_examples/blob/master/Second_level_analysis_template_scripts/README.md#mvpa-on-a-covariate-prep_3a--c2a).
 - **Site harmonisation** — ComBat switches in `prep_2`/`prep_3` — see
   [site harmonisation with ComBat](https://github.com/labgas/CANlab_help_examples/blob/master/Second_level_analysis_template_scripts/README.md#site-harmonisation-with-combat).
 - **Region tables** — `c2a` uses LaBGAScore's `LaBGAScore_region_table`, which does not clip
   peaks above 7.03 as CanlabCore's does, and labels the Bayes column as 2·ln(BF10) next to
-  BF10 itself — see [thresholding, tables and display](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README.md#thresholding-tables-and-display-7-files).
+  BF10 itself — see [thresholding, tables and display](https://github.com/labgas/LaBGAScore/blob/main/secondlevel/README.md#thresholding-tables-and-display-10-files).
 - **Extracting values for follow-up analyses** — LaBGAScore's `extract_direction` (per-subject
   values in the significant clusters, parcels and ROIs of one contrast, with an activation /
   deactivation direction label) and the `extractparcels`/`extractclusters` scripts for

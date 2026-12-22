@@ -47,7 +47,7 @@ compared.
 - **Take fresh copies.** Nine defects were fixed on 2026-11-30 — the most important: subject
   labels in the results table could shift onto another subject's results (now checked). Study
   copies made before that date still carry them — see
-  [known limitations and traps](https://github.com/labgas/LaBGAScore/blob/main/mrs/README.md#known-limitations-and-traps). All existing results were
+  [the nine defects](https://github.com/labgas/LaBGAScore/blob/main/mrs/VALIDATION.md#fixed-on-2026-11-30). All existing results were
   checked and are aligned.
 - **A voxel acquired twice in a session?** Choose the acquisition with `series2use` — see
   [using a repeated acquisition](https://github.com/labgas/LaBGAScore/blob/main/mrs/README.md#using-a-repeated-acquisition).
