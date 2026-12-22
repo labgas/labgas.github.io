@@ -5,13 +5,13 @@
 # regenerate in the source repository with LaBGAScore_dep_report and
 # commit that, then re-run this script.
 
-collected: "2026-12-19"
+collected: "2026-12-22"
 repos:
   CANlab_help_examples:
-    generated: "2026-12-19T12:33:26"
+    generated: "2026-12-22T11:40:29"
     matlab: "2021a"
     repo: "CANlab_help_examples (LaBGAS fork)"
-    n_indexed_files: 168045
+    n_indexed_files: 168049
     scripts:
       - name: "a2_set_default_options"
         path: "Second_level_analysis_template_scripts/b_copy_to_local_scripts_dir_and_modify/a2_set_default_options.m"
@@ -47,6 +47,16 @@ repos:
             calls: ["addblobs", "algorithm", "apply_mask", "atlas2region", "canlab_results_fmridisplay", "downsample_parcellation", "fmri_mask_image", "get_wh_image", "load_atlas", "montage", "region", "replace_empty", "resample_space", "table_of_atlas_regions_covered", "threshold", "title_montage"]
           - repo: "LaBGAScore"
             calls: ["LaBGAScore_region_table", "LaBGAScore_region_table_safe", "LaBGAScore_smart_parallel_pool_setup", "plugin_set_figure_size", "tfce_fwe_from_null"]
+      - name: "c2b_SVM_betweenperson_contrasts"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2b_SVM_betweenperson_contrasts.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 8
+        n_caveats: 3
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["fmri_mask_image", "load_atlas", "montage", "region", "size", "threshold", "title_montage"]
+          - repo: "LaBGAScore"
+            calls: ["plugin_set_figure_size"]
       - name: "c2f_run_MVPA_regression_single_trial"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2f_run_MVPA_regression_single_trial.m"
         domain: "Second_level_analysis_template_scripts"
@@ -257,6 +267,16 @@ repos:
             calls: ["LaBGAScore_smart_parallel_pool_setup", "plugin_set_figure_size"]
           - repo: "ooFmriDataObjML"
             calls: ["bayesOptCV", "crossValScore", "cvpartition2", "fmri2VxlFeatTransformer", "get_f1_macro", "get_hinge_loss", "linearSvmClf", "pipeline"]
+      - name: "prep_3d_run_SVM_betweenperson_contrasts"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/prep_3d_run_SVM_betweenperson_contrasts.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 6
+        n_caveats: 1
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["fmri_mask_image", "montage", "region", "title_montage"]
+          - repo: "LaBGAScore"
+            calls: ["LaBGAScore_smart_parallel_pool_setup", "plugin_set_figure_size"]
       - name: "prep_3f_create_fmri_data_single_trial_object"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/prep_3f_create_fmri_data_single_trial_object.m"
         domain: "Second_level_analysis_template_scripts"
@@ -291,6 +311,32 @@ repos:
             calls: ["apply_nps"]
           - repo: "Neuroimaging_Pattern_Masks"
             calls: ["apply_all_signatures"]
+      - name: "svm_betweenperson_get_data"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_betweenperson_get_data.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 5
+        n_caveats: 2
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["apply_mask", "group", "remove_empty", "replace_empty", "rescale"]
+      - name: "svm_betweenperson_predictive_model"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_betweenperson_predictive_model.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 4
+        n_caveats: 2
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["fit", "predict", "predictive_model", "weight_map_object"]
+      - name: "svm_betweenperson_searchlight"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_betweenperson_searchlight.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 2
+        n_caveats: 0
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["statistic_image"]
+          - repo: "LaBGAScore"
+            calls: ["tfce_volume"]
       - name: "svm_contrasts_benchmark"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_contrasts_benchmark.m"
         domain: "Second_level_analysis_template_scripts"
@@ -339,6 +385,18 @@ repos:
             calls: ["statistic_image"]
           - repo: "LaBGAScore"
             calls: ["tfce_volume"]
+      - name: "svm_linear_path_gram"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_linear_path_gram.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
+      - name: "svm_residualize_map"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/svm_residualize_map.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
   LaBGAScore:
     generated: "2026-12-17T16:06:54"
     matlab: "2021a"
