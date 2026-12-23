@@ -434,7 +434,7 @@ repos:
         n_caveats: 0
         depends_on: []
   LaBGAScore:
-    generated: "2026-12-23T12:50:13"
+    generated: "2026-12-23T15:55:01"
     matlab: "2021a"
     repo: "LaBGAScore"
     n_indexed_files: 168061
