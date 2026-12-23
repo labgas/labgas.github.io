@@ -8,10 +8,10 @@
 collected: "2026-12-23"
 repos:
   CANlab_help_examples:
-    generated: "2026-12-23T09:27:44"
+    generated: "2026-12-23T11:04:43"
     matlab: "2021a"
     repo: "CANlab_help_examples (LaBGAS fork)"
-    n_indexed_files: 168055
+    n_indexed_files: 168058
     scripts:
       - name: "a2_set_default_options"
         path: "Second_level_analysis_template_scripts/b_copy_to_local_scripts_dir_and_modify/a2_set_default_options.m"
@@ -116,9 +116,13 @@ repos:
       - name: "d_signature_responses_generic"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/d_signature_responses_generic.m"
         domain: "Second_level_analysis_template_scripts"
-        n_direct: 0
-        n_caveats: 0
-        depends_on: []
+        n_direct: 7
+        n_caveats: 3
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["barplot_columns", "create_figure", "format_strings_for_legend", "mean", "region"]
+          - repo: "LaBGAScore"
+            calls: ["LaBGAScore_Storey_FDR", "plugin_set_figure_size"]
       - name: "e1_corr_patterns"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/e1_corr_patterns.m"
         domain: "Second_level_analysis_template_scripts"
@@ -132,11 +136,11 @@ repos:
       - name: "h_signature_responses_group_diff"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/h_signature_responses_group_diff.m"
         domain: "Second_level_analysis_template_scripts"
-        n_direct: 9
+        n_direct: 8
         n_caveats: 1
         depends_on:
           - repo: "CanlabCore"
-            calls: ["barplot_columns", "create_figure", "mediansplit", "region", "seaborn_colors", "ttest2_printout", "violinplot"]
+            calls: ["barplot_columns", "create_figure", "mediansplit", "region", "seaborn_colors", "ttest2_printout"]
           - repo: "LaBGAScore"
             calls: ["LaBGAScore_Storey_FDR", "plugin_set_figure_size"]
       - name: "mvpa_reg_cov_benchmark_algorithms"
@@ -211,6 +215,30 @@ repos:
         depends_on:
           - repo: "CanlabCore"
             calls: ["replace_empty", "statistic_image"]
+      - name: "plugin_signature_family_correct"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/plugin_signature_family_correct.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 1
+        n_caveats: 0
+        depends_on:
+          - repo: "LaBGAScore"
+            calls: ["LaBGAScore_Storey_FDR"]
+      - name: "plugin_signature_family_violin"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/plugin_signature_family_violin.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 4
+        n_caveats: 0
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["create_figure", "seaborn_colors", "violinplot"]
+          - repo: "LaBGAScore"
+            calls: ["plugin_set_figure_size"]
+      - name: "plugin_signature_onesample_test"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/plugin_signature_onesample_test.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
       - name: "prep_1_set_conditions_contrasts_colors"
         path: "Second_level_analysis_template_scripts/b_copy_to_local_scripts_dir_and_modify/prep_1_set_conditions_contrasts_colors.m"
         domain: "Second_level_analysis_template_scripts"
