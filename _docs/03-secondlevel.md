@@ -107,7 +107,7 @@ followed by a lettered script that thresholds, tables and plots:
 | Whole-brain SVM | `prep_3c` → `c2` |
 | Signature responses (NPS, SIIPS …) | `prep_4` → `d`, `d10`, `h_signature_responses_group_diff` |
 | Searchlight pattern correlation | `e1` |
-| Single-trial or run-wise MVPA and mediation | `prep_3f`/`prep_3g` → `c2f`, `c2g`; `c2h` for mediation on contrast images |
+| Single-trial or run-wise MVPA and mediation | `prep_3f`/`prep_3g` → `c2f`, `c2g`; `c2h` for between-person mediation on contrast images |
 
 The rest of the fork — the `z_batch_*` publishing scripts and the many other lettered scripts —
 is generic CANlab machinery we do not currently use or document.
