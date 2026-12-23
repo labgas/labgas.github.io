@@ -5,13 +5,13 @@
 # regenerate in the source repository with LaBGAScore_dep_report and
 # commit that, then re-run this script.
 
-collected: "2026-12-22"
+collected: "2026-12-23"
 repos:
   CANlab_help_examples:
-    generated: "2026-12-22T11:40:29"
+    generated: "2026-12-23T09:27:44"
     matlab: "2021a"
     repo: "CANlab_help_examples (LaBGAS fork)"
-    n_indexed_files: 168049
+    n_indexed_files: 168055
     scripts:
       - name: "a2_set_default_options"
         path: "Second_level_analysis_template_scripts/b_copy_to_local_scripts_dir_and_modify/a2_set_default_options.m"
@@ -57,32 +57,32 @@ repos:
             calls: ["fmri_mask_image", "load_atlas", "montage", "region", "size", "threshold", "title_montage"]
           - repo: "LaBGAScore"
             calls: ["plugin_set_figure_size"]
-      - name: "c2f_run_MVPA_regression_single_trial"
-        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2f_run_MVPA_regression_single_trial.m"
+      - name: "c2f_run_MVPA_regression_st"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2f_run_MVPA_regression_st.m"
         domain: "Second_level_analysis_template_scripts"
-        n_direct: 23
-        n_caveats: 20
+        n_direct: 25
+        n_caveats: 22
         depends_on:
           - repo: "CanlabCore"
-            calls: ["addblobs", "apply_mask", "canlab_results_fmridisplay", "fit", "fmri_mask_image", "line_plot_multisubject", "pipeline", "plot", "region", "resample_space", "rescale", "test", "threshold", "title_montage"]
+            calls: ["addblobs", "apply_mask", "canlab_results_fmridisplay", "fit", "fmri_mask_image", "get_wh_image", "line_plot_multisubject", "load_atlas", "montage", "pipeline", "plot", "region", "rescale", "statistic_image", "test", "threshold", "title_montage"]
           - repo: "LaBGAScore"
-            calls: ["plugin_set_figure_size"]
+            calls: ["LaBGAScore_smart_parallel_pool_setup", "plugin_set_figure_size"]
           - repo: "ooFmriDataObjML"
-            calls: ["bayesOptCV", "crossValScore", "cvpartition2", "fmri2VxlFeatTransformer", "get_mse", "mlpcrRegressor", "pcrRegressor", "pipeline", "plsRegressor"]
-      - name: "c2g_run_multivariate_mediation_single_trial"
-        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2g_run_multivariate_mediation_single_trial.m"
+            calls: ["bayesOptCV", "crossValScore", "cvpartition2", "fmri2VxlFeatTransformer", "get_mse", "mlpcrRegressor", "pipeline"]
+      - name: "c2g_run_mediation_st"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2g_run_mediation_st.m"
         domain: "Second_level_analysis_template_scripts"
-        n_direct: 13
+        n_direct: 12
         n_caveats: 5
         depends_on:
           - repo: "CanlabCore"
-            calls: ["apply_mask", "autolabel_regions_using_atlas", "fmri_mask_image", "get_wh_image", "history", "load_atlas", "montage", "region", "resample_space", "rescale", "title_montage"]
+            calls: ["apply_mask", "autolabel_regions_using_atlas", "fmri_mask_image", "get_wh_image", "history", "load_atlas", "montage", "region", "rescale", "title_montage"]
           - repo: "LaBGAScore"
             calls: ["plugin_set_figure_size"]
           - repo: "MediationToolbox"
             calls: ["multivariateMediation"]
-      - name: "c2h_run_multivariate_mediation"
-        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2h_run_multivariate_mediation.m"
+      - name: "c2h_run_mediation_betweenperson"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/c2h_run_mediation_betweenperson.m"
         domain: "Second_level_analysis_template_scripts"
         n_direct: 8
         n_caveats: 1
@@ -187,6 +187,14 @@ repos:
         depends_on:
           - repo: "CanlabCore"
             calls: ["algorithm", "fit", "predict", "predictive_model", "rmse", "weight_map_object"]
+      - name: "mvpa_st_predictive_model"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/mvpa_st_predictive_model.m"
+        domain: "Second_level_analysis_template_scripts"
+        n_direct: 4
+        n_caveats: 1
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["FDR", "fit", "get_wh_image", "predictive_model"]
       - name: "plugin_resample_mask_to_data"
         path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/plugin_resample_mask_to_data.m"
         domain: "Second_level_analysis_template_scripts"
@@ -277,8 +285,8 @@ repos:
             calls: ["fmri_mask_image", "montage", "region", "title_montage"]
           - repo: "LaBGAScore"
             calls: ["LaBGAScore_smart_parallel_pool_setup", "plugin_set_figure_size"]
-      - name: "prep_3f_create_fmri_data_single_trial_object"
-        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/prep_3f_create_fmri_data_single_trial_object.m"
+      - name: "prep_3f_create_st_object"
+        path: "Second_level_analysis_template_scripts/core_scripts_to_run_without_modifying/prep_3f_create_st_object.m"
         domain: "Second_level_analysis_template_scripts"
         n_direct: 4
         n_caveats: 2
@@ -398,10 +406,10 @@ repos:
         n_caveats: 0
         depends_on: []
   LaBGAScore:
-    generated: "2026-12-17T16:06:54"
+    generated: "2026-12-23T09:28:02"
     matlab: "2021a"
     repo: "LaBGAScore"
-    n_indexed_files: 168036
+    n_indexed_files: 168055
     scripts:
       - name: "LaBGAScore_atlas_binary_mask_from_atlas"
         path: "atlas_mask_tools/LaBGAScore_atlas_binary_mask_from_atlas.m"
@@ -413,6 +421,24 @@ repos:
             calls: ["a_set_up_paths_always_run_first"]
           - repo: "CanlabCore"
             calls: ["fmri_mask_image", "load_atlas", "merge_atlases", "num_regions", "select_atlas_subset", "threshold"]
+      - name: "LaBGAScore_atlas_insula_quabs2026"
+        path: "atlas_mask_tools/insula_quabs2026/LaBGAScore_atlas_insula_quabs2026.m"
+        domain: "atlas_mask_tools"
+        n_direct: 8
+        n_caveats: 3
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["atlas", "num_regions"]
+          - repo: "spm12"
+            calls: ["base64encode", "dim", "spm_read_vols", "spm_type", "spm_vol", "spm_write_vol"]
+      - name: "LaBGAScore_atlas_insula_quabs2026_vs_canlab2024"
+        path: "atlas_mask_tools/insula_quabs2026/LaBGAScore_atlas_insula_quabs2026_vs_canlab2024.m"
+        domain: "atlas_mask_tools"
+        n_direct: 1
+        n_caveats: 0
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["load_atlas"]
       - name: "LaBGAScore_atlas_rois_from_atlas"
         path: "atlas_mask_tools/LaBGAScore_atlas_rois_from_atlas.m"
         domain: "atlas_mask_tools"
@@ -423,6 +449,24 @@ repos:
             calls: ["a_set_up_paths_always_run_first"]
           - repo: "CanlabCore"
             calls: ["addblobs", "atlas2region", "canlab_results_fmridisplay", "compare_space", "load_atlas", "merge_atlases", "resample_space", "scn_standard_colors", "select_atlas_subset", "threshold", "title_montage"]
+      - name: "LaBGAScore_insula_quabs2026_overlap"
+        path: "atlas_mask_tools/insula_quabs2026/LaBGAScore_insula_quabs2026_overlap.m"
+        domain: "atlas_mask_tools"
+        n_direct: 10
+        n_caveats: 2
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["fmri_data", "get_wh_image", "num_regions", "reconstruct_image", "region2atlas"]
+          - repo: "spm12"
+            calls: ["dim", "spm_read_vols", "spm_type", "spm_vol", "spm_write_vol"]
+      - name: "LaBGAScore_insula_quabs2026_viewer"
+        path: "atlas_mask_tools/insula_quabs2026/LaBGAScore_insula_quabs2026_viewer.m"
+        domain: "atlas_mask_tools"
+        n_direct: 2
+        n_caveats: 0
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["get_wh_image", "region2atlas"]
       - name: "LaBGAScore_check_all_scripts"
         path: "clean/LaBGAScore_check_all_scripts.m"
         domain: "clean"
@@ -584,13 +628,13 @@ repos:
       - name: "LaBGAScore_decoding_SVM_between_subjects"
         path: "decoding_toolbox/LaBGAScore_decoding_SVM_between_subjects.m"
         domain: "decoding_toolbox"
-        n_direct: 9
-        n_caveats: 1
+        n_direct: 12
+        n_caveats: 2
         depends_on:
           - repo: "CANlab_help_examples"
             calls: ["a_set_up_paths_always_run_first"]
           - repo: "CanlabCore"
-            calls: ["fmri_mask_image", "load_atlas", "searchlight"]
+            calls: ["fmri_data", "fmri_mask_image", "load_atlas", "predict", "resample_space", "searchlight"]
           - repo: "ComBatHarmonization"
             calls: ["combat"]
           - repo: "spm12"
