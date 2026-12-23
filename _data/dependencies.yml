@@ -406,10 +406,10 @@ repos:
         n_caveats: 0
         depends_on: []
   LaBGAScore:
-    generated: "2026-12-23T09:28:02"
+    generated: "2026-12-23T12:50:13"
     matlab: "2021a"
     repo: "LaBGAScore"
-    n_indexed_files: 168055
+    n_indexed_files: 168061
     scripts:
       - name: "LaBGAScore_atlas_binary_mask_from_atlas"
         path: "atlas_mask_tools/LaBGAScore_atlas_binary_mask_from_atlas.m"
@@ -713,6 +713,28 @@ repos:
         n_direct: 0
         n_caveats: 0
         depends_on: []
+      - name: "LaBGAScore_firstlevel_match_conditions"
+        path: "firstlevel/functions/LaBGAScore_firstlevel_match_conditions.m"
+        domain: "firstlevel"
+        n_direct: 0
+        n_caveats: 0
+        depends_on: []
+      - name: "LaBGAScore_firstlevel_plot_pmods"
+        path: "firstlevel/functions/LaBGAScore_firstlevel_plot_pmods.m"
+        domain: "firstlevel"
+        n_direct: 2
+        n_caveats: 0
+        depends_on:
+          - repo: "CanlabCore"
+            calls: ["onsets2fmridesign", "plot_matrix_cols"]
+      - name: "LaBGAScore_firstlevel_pmods"
+        path: "firstlevel/functions/LaBGAScore_firstlevel_pmods.m"
+        domain: "firstlevel"
+        n_direct: 1
+        n_caveats: 0
+        depends_on:
+          - repo: "spm12"
+            calls: ["spm_orth"]
       - name: "LaBGAScore_firstlevel_refit_motion_comparison"
         path: "firstlevel/functions/LaBGAScore_firstlevel_refit_motion_comparison.m"
         domain: "firstlevel"
@@ -744,11 +766,11 @@ repos:
       - name: "LaBGAScore_firstlevel_s2_fit_model"
         path: "firstlevel/LaBGAScore_firstlevel_s2_fit_model.m"
         domain: "firstlevel"
-        n_direct: 13
-        n_caveats: 42
+        n_direct: 11
+        n_caveats: 41
         depends_on:
           - repo: "CanlabCore"
-            calls: ["display", "onsets2fmridesign", "param", "plotDesign", "plot_matrix_cols", "read_hdr", "scn_session_spike_id"]
+            calls: ["display", "onsets2fmridesign", "plotDesign", "read_hdr", "scn_session_spike_id"]
           - repo: "CanlabPrivate"
             calls: ["canlab_spm_contrast_job_single_trials_lukasvo", "display"]
           - repo: "spm12"
@@ -756,11 +778,11 @@ repos:
       - name: "LaBGAScore_firstlevel_s2a_fit_model_multisess_multitask"
         path: "firstlevel/LaBGAScore_firstlevel_s2a_fit_model_multisess_multitask.m"
         domain: "firstlevel"
-        n_direct: 13
-        n_caveats: 42
+        n_direct: 11
+        n_caveats: 41
         depends_on:
           - repo: "CanlabCore"
-            calls: ["display", "onsets2fmridesign", "param", "plotDesign", "plot_matrix_cols", "read_hdr", "scn_session_spike_id"]
+            calls: ["display", "onsets2fmridesign", "plotDesign", "read_hdr", "scn_session_spike_id"]
           - repo: "CanlabPrivate"
             calls: ["canlab_spm_contrast_job_single_trials_lukasvo", "display"]
           - repo: "spm12"
